@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BIHS Manager · Proposal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2219%22 fill=%22%231F3A5F%22/%3E%3Cpath d=%22M20 8c3.2 4.4 4.8 8.4 4.8 12S23.2 27.6 20 32c-3.2-4.4-4.8-8.4-4.8-12S16.8 12.4 20 8z%22 fill=%22%23D9822B%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --saffron:#D9822B; --saffron-soft:#F3D9B8; --saffron-deep:#B3641A;
+  --blue:#1F3A5F; --blue-mid:#4C6A8F; --blue-soft:#DCE4EE;
+  --cream:#FAF5EC; --paper:#FFFDF8; --line:#E8DFCF; --ink:#2B2A28; --muted:#6F6A61;
+  --sage:#5E8B6A;
+  --serif:"Cormorant Garamond", Georgia, serif; --sans:"Source Sans 3", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#14263E;font-family:var(--sans);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+html[lang=en] [data-l=es], html[lang=es] [data-l=en]{display:none !important}
+
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--cream);padding:64px 84px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.slide.on{display:flex}
+.slide::after{content:"";position:absolute;left:84px;right:84px;bottom:40px;height:1px;background:var(--line)}
+.foot{position:absolute;left:84px;right:84px;bottom:14px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.kicker{font-size:14px;text-transform:uppercase;letter-spacing:.16em;color:var(--saffron-deep);font-weight:600;margin-bottom:14px}
+h1{font-family:var(--serif);font-weight:600;color:var(--blue);font-size:60px;line-height:1.05;margin:0 0 22px}
+h2{font-family:var(--serif);font-weight:600;color:var(--blue);font-size:50px;line-height:1.08;margin:0 0 26px}
+h3{font-family:var(--serif);font-weight:600;color:var(--blue);font-size:27px;margin:0 0 8px;line-height:1.15}
+p{margin:0}
+.lead{font-size:24px;line-height:1.45;color:var(--ink);max-width:880px}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:22px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+.card p{font-size:18px;line-height:1.45;color:#4A4741}
+.icon{width:40px;height:40px;border-radius:12px;background:var(--saffron-soft);display:grid;place-items:center;margin-bottom:14px;color:var(--saffron-deep)}
+.icon svg{width:22px;height:22px}
+.shot{border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 40px rgba(31,58,95,.16);display:block;width:100%;height:auto}
+.mark{width:64px;height:64px}
+
+/* Cover */
+.cover{background:var(--blue);color:#F7EBDA;justify-content:center}
+.cover::after{background:rgba(247,235,218,.2)}
+.cover h1{color:#fff;font-size:92px;margin-bottom:14px}
+.cover .sub{font-family:var(--serif);font-size:34px;color:var(--saffron-soft);font-style:italic}
+.cover .inst{margin-top:44px;font-size:20px;letter-spacing:.04em;color:#E9DCC6}
+.cover .foot{color:#C9BBA3}
+.cover .arc{position:absolute;right:-180px;top:-120px;width:720px;height:720px;border-radius:50%;border:1px solid rgba(243,217,184,.18)}
+.cover .arc.b{right:-60px;top:0;width:480px;height:480px;border-color:rgba(243,217,184,.28)}
+.cover .arc.c{right:60px;top:120px;width:240px;height:240px;background:var(--saffron);opacity:.9;border:0}
+
+/* Quote */
+.quote{font-family:var(--serif);font-size:34px;line-height:1.3;color:var(--blue);border-left:4px solid var(--saffron);padding-left:28px;max-width:1000px;font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.chip{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:9px 18px;font-size:18px;color:var(--blue)}
+.horizon{margin-top:auto;margin-bottom:22px;display:flex;align-items:center;gap:18px;font-size:21px}
+.horizon b{color:var(--saffron-deep)}
+.arrow{flex:1;height:2px;background:linear-gradient(90deg,var(--saffron),var(--blue-mid))}
+
+/* Modules */
+.mod{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.mod .icon{margin:0;flex:none}
+.mod h4{margin:0 0 3px;font-size:19px;color:var(--blue)}
+.mod p{font-size:15.5px;color:var(--muted);line-height:1.4}
+
+/* Benefits */
+.ben{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ben:last-child{border-bottom:0}
+.ben .n{font-family:var(--serif);font-size:40px;color:var(--saffron);line-height:1}
+.ben h4{margin:0 0 4px;font-size:22px;color:var(--blue)}
+.ben p{font-size:18px;color:#4A4741}
+
+/* Stages */
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:10px;position:relative}
+.stages::before{content:"";position:absolute;left:24px;right:24px;top:24px;height:2px;background:var(--line)}
+.stage-i{position:relative}
+.stage-i .dot{width:50px;height:50px;border-radius:50%;background:var(--paper);border:2px solid var(--saffron);display:grid;place-items:center;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--saffron-deep);margin-bottom:18px;position:relative}
+.stage-i:first-child .dot{background:var(--saffron);color:#fff}
+.stage-i h4{margin:0 0 8px;font-size:21px;color:var(--blue)}
+.stage-i p{font-size:16.5px;color:#4A4741;line-height:1.45}
+
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:16px;align-items:flex-start;font-size:21px;line-height:1.4;padding:13px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--saffron);margin-top:11px;flex:none}
+.big-link{display:inline-block;margin-top:8px;font-size:22px;color:var(--blue);font-weight:600;text-decoration:none;border-bottom:2px solid var(--saffron)}
+
+/* Controls */
+.ctrl{position:fixed;right:18px;top:14px;display:flex;gap:8px;align-items:center;z-index:5;font-size:13px;color:#C9BBA3;transition:opacity .4s}
+body.idle .ctrl,body.idle .hint{opacity:0}
+.hint{transition:opacity .4s}
+.ctrl button{border:1px solid rgba(243,217,184,.35);background:rgba(20,38,62,.6);color:#F7EBDA;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.ctrl button.on{background:var(--saffron);border-color:var(--saffron);color:#fff}
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--saffron);z-index:5;transition:width .25s}
+.hint{position:fixed;left:18px;bottom:18px;font-size:12.5px;color:#8FA0B6}
+
+/* Print / PDF: one slide per page */
+@media print{
+  @page{size:1280px 720px;margin:0}
+  body{background:none;overflow:visible}
+  .stage{position:static;transform:none !important;width:1280px;height:auto}
+  .slide{display:flex !important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page;box-shadow:none}
+  .ctrl,.progress,.hint{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="stage" id="stage">
+
+<!-- 1 Cover -->
+<section class="slide cover">
+  <div class="arc"></div><div class="arc b"></div><div class="arc c"></div>
+  <svg class="mark" viewBox="0 0 40 40" style="margin-bottom:34px"><circle cx="20" cy="20" r="19" fill="#FAF5EC"/><path d="M20 8c3.2 4.4 4.8 8.4 4.8 12S23.2 27.6 20 32c-3.2-4.4-4.8-8.4-4.8-12S16.8 12.4 20 8z" fill="#D9822B"/><path d="M8.5 22c3.6-1.2 7.3-.6 11.5 3.2 4.2-3.8 7.9-4.4 11.5-3.2-2.2 4.6-6.4 7.4-11.5 7.4S10.7 26.6 8.5 22z" fill="#F3D9B8"/></svg>
+  <h1>BIHS Manager</h1>
+  <div class="sub"><span data-l="en">A tool to help the Institute grow with clarity</span><span data-l="es">Una herramienta para que el Instituto crezca con claridad</span></div>
+  <div class="inst"><span data-l="en">A proposal for the Bhaktivedanta Institute for Higher Studies</span><span data-l="es">Una propuesta para el Bhaktivedanta Institute for Higher Studies</span></div>
+  <div class="foot"><span>Jorge Bianchi (Hari Kirtana dasa)</span><span data-l="en">December 2026</span><span data-l="es">Diciembre de 2026</span></div>
+</section>
+
+<!-- 2 The path -->
+<section class="slide">
+  <div class="kicker"><span data-l="en">Where we are</span><span data-l="es">Dónde estamos</span></div>
+  <h2><span data-l="en">A path that is growing</span><span data-l="es">Un camino que crece</span></h2>
+  <div class="quote"><span data-l="en">“An international center for research, education, and dialogue at the intersection of science, philosophy, and the Bhāgavata wisdom.”</span><span data-l="es">“Un centro internacional de investigación, educación y diálogo donde se encuentran la ciencia, la filosofía y la sabiduría del Bhāgavata.”</span></div>
+  <div class="chips">
+    <span class="chip"><span data-l="en">Researchers in many countries</span><span data-l="es">Investigadores en muchos países</span></span>
+    <span class="chip">Summer Discovery Series</span>
+    <span class="chip">BIHS Cultural Hub</span>
+    <span class="chip">Toward a Science of Consciousness</span>
+    <span class="chip"><span data-l="en">Academic gathering, Nova Gokula</span><span data-l="es">Encuentro académico en Nova Gokula</span></span>
+    <span class="chip"><span data-l="en">Courses and publications</span><span data-l="es">Cursos y publicaciones</span></span>
+  </div>
+  <div class="horizon"><span data-l="en">Today: courses, gatherings, research</span><span data-l="es">Hoy: cursos, encuentros, investigación</span><div class="arrow"></div><b><span data-l="en">Recognized master’s programs → a university</span><span data-l="es">Maestrías reconocidas → una universidad</span></b></div>
+  <div class="foot"><span>BIHS Manager</span><span>2</span></div>
+</section>
+
+<!-- 3 The idea -->
+<section class="slide">
+  <div class="kicker"><span data-l="en">The idea</span><span data-l="es">La idea</span></div>
+  <h2><span data-l="en">One shared place for the life of the Institute</span><span data-l="es">Un solo lugar compartido para la vida del Instituto</span></h2>
+  <p class="lead"><span data-l="en">A simple web platform where everyone can see, at a glance, how projects are going, what is coming up and where resources stand, and where each person finds what they need.</span><span data-l="es">Una plataforma web sencilla donde todos pueden ver de un vistazo cómo avanzan los proyectos, qué se acerca y cómo están los recursos, y donde cada persona encuentra lo que necesita.</span></p>
+  <div class="grid c3" style="margin-top:44px">
+    <div class="card"><div class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3h6v8H3zM11 3h6v5h-6zM11 10h6v7h-6zM3 13h6v4H3z"/></svg></div><h3><span data-l="en">At a glance</span><span data-l="es">De un vistazo</span></h3><p><span data-l="en">A visual dashboard with progress, dates and budgets.</span><span data-l="es">Un tablero visual con avances, fechas y presupuestos.</span></p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="2" width="8" height="16" rx="2"/><path d="M9 15h2"/></svg></div><h3><span data-l="en">Anywhere</span><span data-l="es">Desde cualquier lugar</span></h3><p><span data-l="en">On a computer or a phone, from any country.</span><span data-l="es">En la computadora o el celular, desde cualquier país.</span></p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.5 2.5 2.5 13.5 0 16M10 2c-2.5 2.5-2.5 13.5 0 16"/></svg></div><h3><span data-l="en">English & Spanish</span><span data-l="es">Inglés y español</span></h3><p><span data-l="en">Bilingual from day one, for an international community.</span><span data-l="es">Bilingüe desde el primer día, para una comunidad internacional.</span></p></div>
+  </div>
+  <div class="foot"><span>BIHS Manager</span><span>3</span></div>
+</section>
+
+<!-- 4 What it brings together -->
+<section class="slide">
+  <div class="kicker"><span data-l="en">What it brings together</span><span data-l="es">Qué reúne</span></div>
+  <h2><span data-l="en">Everything in one place</span><span data-l="es">Todo en un mismo lugar</span></h2>
+  <div class="grid c4" style="gap:16px">
+    <div class="mod"><div class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h14M3 10h9M3 15h11"/></svg></div><div><h4><span data-l="en">Projects</span><span data-l="es">Proyectos</span></h4><p><span data-l="en">Goals, phases, dates, budget, progress</span><span data-l="es">Objetivos, fases, fechas, presupuesto, avance</span></p></div></div>
+    <div class="mod"><div class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="3"/><path d="M1.5 17c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="14" cy="6" r="2.3"/></svg></div><div><h4><span data-l="en">People</span><span data-l="es">Personas</span></h4><p><span data-l="en">Faculty, staff, leadership, volunteers</span><span data-l="es">Docentes, equipo, dirección, voluntarios</span></p></div></div>
+    <div class="mod"><div class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7l8-4 8 4-8 4z"/><path d="M5 9v4c3 2 7 2 10 0V9"/></svg></div><div><h4><span data-l="en">Academic life</span><span data-l="es">Vida académica</span></h4><p><span data-l="en">Programs, courses, students, certificates</span><span data-l="es">Programas, cursos, alumnos, certificados</span></p></div></div>
+    <div class="mod"><div class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2v4M13 2v4"/></svg></div><div><h4><span data-l="en">Events</span><span data-l="es">Eventos</span></h4><p><span data-l="en">Dates, venues, registrations, costs</span><span data-l="es">Fechas, lugares, inscriptos, costos</span></p></div></div>
+    <div class="mod"><div class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 16V9M8 16V5M13 16v-5M18 16V3"/></svg></div><div><h4><span data-l="en">Finances</span><span data-l="es">Finanzas</span></h4><p><span data-l="en">Income and expenses, monthly and yearly</span><span data-l="es">Ingresos y gastos, mensuales y anuales</span></p></div></div>
+    <div class="mod"><div class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7l7-4 7 4v8l-7 4-7-4z"/><path d="M3 7l7 4 7-4M10 11v8"/></svg></div><div><h4><span data-l="en">Spaces & assets</span><span data-l="es">Espacios y bienes</span></h4><p><span data-l="en">Buildings, equipment, materials</span><span data-l="es">Edificios, equipos, materiales</span></p></div></div>
+    <div class="mod"><div class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2h7l4 4v12H5z"/><path d="M12 2v4h4"/></svg></div><div><h4><span data-l="en">Documents</span><span data-l="es">Documentos</span></h4><p><span data-l="en">Agreements, contracts, minutes</span><span data-l="es">Convenios, contratos, actas</span></p></div></div>
+    <div class="mod"><div class="icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2.5a5 5 0 015 5v3l1.5 3h-13L5 10.5v-3a5 5 0 015-5zM8 16.5a2 2 0 004 0"/></svg></div><div><h4><span data-l="en">Reminders</span><span data-l="es">Recordatorios</span></h4><p><span data-l="en">Email and WhatsApp notices</span><span data-l="es">Avisos por email y WhatsApp</span></p></div></div>
+  </div>
+  <div class="card" style="margin-top:22px;display:flex;align-items:center;gap:18px;background:var(--blue);border-color:var(--blue);color:#F7EBDA">
+    <div class="icon" style="margin:0;background:rgba(243,217,184,.18);color:var(--saffron-soft)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2l2.2 4.4 4.8.7-3.5 3.4.8 4.8L10 13l-4.3 2.3.8-4.8L3 7.1l4.8-.7z"/></svg></div>
+    <p style="color:#F7EBDA;font-size:19px"><b style="color:#fff"><span data-l="en">Accreditation tracking:</span><span data-l="es">Seguimiento de la habilitación:</span></b> <span data-l="en">requirements, documents submitted, what is pending and deadlines, all in its own space.</span><span data-l="es">requisitos, documentos presentados, lo que falta y los plazos, en un espacio propio.</span></p>
+  </div>
+  <div class="foot"><span>BIHS Manager</span><span>4</span></div>
+</section>
+
+<!-- 5 What it makes possible -->
+<section class="slide">
+  <div class="kicker"><span data-l="en">What it makes possible</span><span data-l="es">Lo que hace posible</span></div>
+  <h2 style="margin-bottom:12px"><span data-l="en">More clarity, more care</span><span data-l="es">Más claridad, más cuidado</span></h2>
+  <div class="grid c2" style="gap:8px 56px">
+    <div class="ben"><div class="n">1</div><div><h4><span data-l="en">Clarity for decisions</span><span data-l="es">Claridad para decidir</span></h4><p><span data-l="en">Priorities, timelines and resources visible for every project.</span><span data-l="es">Prioridades, tiempos y recursos visibles en cada proyecto.</span></p></div></div>
+    <div class="ben"><div class="n">2</div><div><h4><span data-l="en">Planning ahead</span><span data-l="es">Planificar con previsión</span></h4><p><span data-l="en">Income and spending side by side, for long-term sustainability.</span><span data-l="es">Ingresos y gastos juntos, pensando en el sostenimiento a largo plazo.</span></p></div></div>
+    <div class="ben"><div class="n">3</div><div><h4><span data-l="en">Honoring service</span><span data-l="es">Valorar el servicio</span></h4><p><span data-l="en">Volunteers know what is expected, by when and with whom.</span><span data-l="es">Los voluntarios saben qué se espera, para cuándo y con quién.</span></p></div></div>
+    <div class="ben"><div class="n">4</div><div><h4><span data-l="en">Institutional memory</span><span data-l="es">Memoria institucional</span></h4><p><span data-l="en">What is done is recorded and kept for those who come next.</span><span data-l="es">Lo que se hace queda registrado para quienes vengan después.</span></p></div></div>
+    <div class="ben"><div class="n">5</div><div><h4><span data-l="en">Trust</span><span data-l="es">Confianza</span></h4><p><span data-l="en">Donors, partners and official bodies see clearly what the Institute does.</span><span data-l="es">Donantes, socios y organismos ven con claridad lo que hace el Instituto.</span></p></div></div>
+    <div class="ben"><div class="n">6</div><div><h4><span data-l="en">Care for data</span><span data-l="es">Cuidado de los datos</span></h4><p><span data-l="en">Access by role, two-step sign-in, backups and a record of changes.</span><span data-l="es">Acceso por rol, verificación en dos pasos, copias de seguridad y registro de cambios.</span></p></div></div>
+  </div>
+  <div class="foot"><span>BIHS Manager</span><span>5</span></div>
+</section>
+
+<!-- 6 Dashboard -->
+<section class="slide" style="padding-bottom:56px">
+  <div class="kicker"><span data-l="en">How it would look</span><span data-l="es">Cómo se vería</span></div>
+  <div style="display:grid;grid-template-columns:300px 1fr;gap:40px;flex:1;min-height:0">
+    <div>
+      <h2 style="font-size:44px"><span data-l="en">The dashboard</span><span data-l="es">El tablero</span></h2>
+      <p style="font-size:20px;line-height:1.5;color:#4A4741"><span data-l="en">Active projects, people, budget executed and progress toward accreditation. Then a timeline of the year and the next milestones.</span><span data-l="es">Proyectos activos, personas, presupuesto ejecutado y avance de la habilitación. Después, el cronograma del año y los próximos hitos.</span></p>
+      <p class="muted" style="font-size:15px;margin-top:22px;font-style:italic"><span data-l="en">Screens from the demo, with fictional data.</span><span data-l="es">Pantallas de la demo, con datos ficticios.</span></p>
+    </div>
+    <div style="min-height:0"><img class="shot" data-l="en" src="img/dashboard-en.jpg" alt="Dashboard"><img class="shot" data-l="es" src="img/dashboard-es.jpg" alt="Tablero"></div>
+  </div>
+  <div class="foot"><span>BIHS Manager</span><span>6</span></div>
+</section>
+
+<!-- 7 Closer look -->
+<section class="slide" style="padding-bottom:56px">
+  <div class="kicker"><span data-l="en">A closer look</span><span data-l="es">Más de cerca</span></div>
+  <div class="grid c2" style="gap:30px">
+    <div><h3><span data-l="en">Each project, in detail</span><span data-l="es">Cada proyecto, en detalle</span></h3><p class="muted" style="font-size:17px;margin-bottom:16px"><span data-l="en">Objective, phases, budget, milestones, tasks and team.</span><span data-l="es">Objetivo, fases, presupuesto, hitos, tareas y equipo.</span></p><img class="shot" data-l="en" src="img/project-en.jpg" alt=""><img class="shot" data-l="es" src="img/project-es.jpg" alt=""></div>
+    <div><h3><span data-l="en">Resources, clearly</span><span data-l="es">Los recursos, con claridad</span></h3><p class="muted" style="font-size:17px;margin-bottom:16px"><span data-l="en">Income and expenses by month, category and source.</span><span data-l="es">Ingresos y gastos por mes, categoría y origen.</span></p><img class="shot" data-l="en" src="img/finances-en.jpg" alt=""><img class="shot" data-l="es" src="img/finances-es.jpg" alt=""></div>
+  </div>
+  <div class="foot"><span>BIHS Manager</span><span>7</span></div>
+</section>
+
+<!-- 8 For each person -->
+<section class="slide">
+  <div class="kicker"><span data-l="en">For each person</span><span data-l="es">Para cada persona</span></div>
+  <div style="display:grid;grid-template-columns:1fr 250px;gap:44px;flex:1;min-height:0">
+    <div>
+      <h2><span data-l="en">Each role sees what it needs</span><span data-l="es">Cada rol ve lo que necesita</span></h2>
+      <div class="grid c2" style="gap:16px">
+        <div class="card"><h3><span data-l="en">Leadership</span><span data-l="es">Dirección</span></h3><p><span data-l="en">A complete view: projects, people, resources and accreditation.</span><span data-l="es">Una mirada completa: proyectos, personas, recursos y habilitación.</span></p></div>
+        <div class="card"><h3><span data-l="en">Administrative staff</span><span data-l="es">Equipo administrativo</span></h3><p><span data-l="en">Tools for their areas. Sensitive data only with permission.</span><span data-l="es">Herramientas para sus áreas. Datos sensibles, solo con permiso.</span></p></div>
+        <div class="card"><h3><span data-l="en">Faculty & researchers</span><span data-l="es">Docentes e investigadores</span></h3><p><span data-l="en">Their courses, students, attendance and projects.</span><span data-l="es">Sus cursos, alumnos, asistencia y proyectos.</span></p></div>
+        <div class="card"><h3><span data-l="en">Volunteers</span><span data-l="es">Voluntarios</span></h3><p><span data-l="en">Their tasks and dates, timely reminders and their own profile.</span><span data-l="es">Sus tareas y fechas, recordatorios a tiempo y su propia ficha.</span></p></div>
+      </div>
+    </div>
+    <div style="min-height:0;display:flex;flex-direction:column;align-items:center">
+      <img class="shot" data-l="en" src="img/mobile-en.jpg" alt="" style="width:240px;border-radius:22px;border:6px solid #1F3A5F"><img class="shot" data-l="es" src="img/mobile-es.jpg" alt="" style="width:240px;border-radius:22px;border:6px solid #1F3A5F">
+      <p class="muted" style="font-size:14px;margin-top:10px;text-align:center"><span data-l="en">A volunteer’s view, on a phone</span><span data-l="es">La vista de una voluntaria, en el celular</span></p>
+    </div>
+  </div>
+  <div class="foot"><span>BIHS Manager</span><span>8</span></div>
+</section>
+
+<!-- 9 Toward the university -->
+<section class="slide" style="padding-bottom:56px">
+  <div class="kicker"><span data-l="en">Toward the university</span><span data-l="es">Hacia la universidad</span></div>
+  <div style="display:grid;grid-template-columns:440px 1fr;gap:44px;flex:1;min-height:0">
+    <div>
+      <h2 style="font-size:44px"><span data-l="en">Supporting the path to accreditation</span><span data-l="es">Acompañar el camino a la habilitación</span></h2>
+      <ul class="list">
+        <li><span><b><span data-l="en">Accreditation tracking.</span><span data-l="es">Seguimiento de la habilitación.</span></b> <span data-l="en">Requirements, documents, pending items, deadlines.</span><span data-l="es">Requisitos, documentos, pendientes y plazos.</span></span></li>
+        <li><span><b><span data-l="en">Academic records, starting now.</span><span data-l="es">Registro académico desde hoy.</span></b> <span data-l="en">Today’s courses become the Institute’s track record.</span><span data-l="es">Los cursos de hoy se vuelven antecedentes.</span></span></li>
+        <li><span><b><span data-l="en">A foundation to grow on.</span><span data-l="es">Una base para crecer.</span></b> <span data-l="en">Ready for master’s programs when the time comes.</span><span data-l="es">Lista para las maestrías cuando llegue el momento.</span></span></li>
+      </ul>
+    </div>
+    <div style="min-height:0"><img class="shot" data-l="en" src="img/accreditation-en.jpg" alt=""><img class="shot" data-l="es" src="img/accreditation-es.jpg" alt=""></div>
+  </div>
+  <div class="foot"><span>BIHS Manager</span><span>9</span></div>
+</section>
+
+<!-- 10 Stages -->
+<section class="slide">
+  <div class="kicker"><span data-l="en">How it will be built</span><span data-l="es">Cómo se construye</span></div>
+  <h2><span data-l="en">Step by step, each stage useful on its own</span><span data-l="es">Paso a paso, cada etapa útil por sí misma</span></h2>
+  <div class="stages">
+    <div class="stage-i"><div class="dot">1</div><h4><span data-l="en">The foundation</span><span data-l="es">La base</span></h4><p><span data-l="en">People, projects, dashboard and accreditation tracking.</span><span data-l="es">Personas, proyectos, tablero y seguimiento de la habilitación.</span></p></div>
+    <div class="stage-i"><div class="dot">2</div><h4><span data-l="en">Resources</span><span data-l="es">Los recursos</span></h4><p><span data-l="en">Income, expenses, spaces and inventory.</span><span data-l="es">Ingresos, gastos, espacios e inventario.</span></p></div>
+    <div class="stage-i"><div class="dot">3</div><h4><span data-l="en">Academic life</span><span data-l="es">La vida académica</span></h4><p><span data-l="en">Courses, events and documents.</span><span data-l="es">Cursos, eventos y documentos.</span></p></div>
+    <div class="stage-i"><div class="dot">4</div><h4><span data-l="en">Communication</span><span data-l="es">La comunicación</span></h4><p><span data-l="en">WhatsApp reminders and reports.</span><span data-l="es">Recordatorios por WhatsApp y reportes.</span></p></div>
+    <div class="stage-i"><div class="dot">5</div><h4><span data-l="en">Looking ahead</span><span data-l="es">Mirar adelante</span></h4><p><span data-l="en">Projections built on the data gathered over time.</span><span data-l="es">Proyecciones a partir de los datos acumulados.</span></p></div>
+  </div>
+  <div class="card" style="margin-top:auto;margin-bottom:24px;display:flex;gap:30px;align-items:center">
+    <p style="font-size:19px;flex:1"><span data-l="en">Work begins in <b>January 2027</b>. Nothing that works today is interrupted, and each stage is reviewed with the people who will use it before moving on.</span><span data-l="es">El trabajo empieza en <b>enero de 2027</b>. No se interrumpe nada de lo que hoy funciona, y cada etapa se revisa con quienes la van a usar antes de seguir.</span></p>
+  </div>
+  <div class="foot"><span>BIHS Manager</span><span>10</span></div>
+</section>
+
+<!-- 11 What we need -->
+<section class="slide">
+  <div class="kicker"><span data-l="en">What we need from you</span><span data-l="es">Qué necesitamos de ustedes</span></div>
+  <h2><span data-l="en">A few things to get started</span><span data-l="es">Algunas cosas para empezar</span></h2>
+  <ul class="list" style="max-width:1000px">
+    <li><span><b><span data-l="en">A point of contact</span><span data-l="es">Una persona de referencia</span></b> <span data-l="en">to agree on priorities and review each stage.</span><span data-l="es">para acordar prioridades y revisar cada etapa.</span></span></li>
+    <li><span><b><span data-l="en">The current projects, people and roles</span><span data-l="es">Los proyectos, las personas y los roles actuales</span></b> <span data-l="en">to load the first real data.</span><span data-l="es">para cargar los primeros datos reales.</span></span></li>
+    <li><span><b><span data-l="en">Accreditation information:</span><span data-l="es">La información de la habilitación:</span></b> <span data-l="en">the requirements and timeline already known.</span><span data-l="es">los requisitos y los plazos que ya se conocen.</span></span></li>
+    <li><span><b><span data-l="en">Feedback on the demo:</span><span data-l="es">Comentarios sobre la demo:</span></b> <span data-l="en">what is missing and what is not needed.</span><span data-l="es">qué falta y qué no hace falta.</span></span></li>
+    <li><span><b><span data-l="en">A small operating budget</span><span data-l="es">Un pequeño presupuesto operativo</span></b> <span data-l="en">for hosting, domain and messaging, detailed in the technical plan.</span><span data-l="es">para el servidor, el dominio y la mensajería, detallado en el plan técnico.</span></span></li>
+  </ul>
+  <div class="foot"><span>BIHS Manager</span><span>11</span></div>
+</section>
+
+<!-- 12 Next steps -->
+<section class="slide cover" style="justify-content:center">
+  <div class="arc"></div><div class="arc b"></div>
+  <div class="kicker" style="color:var(--saffron-soft)"><span data-l="en">Next steps</span><span data-l="es">Próximos pasos</span></div>
+  <div class="grid c4" style="gap:18px;max-width:1080px;margin-bottom:44px">
+    <div><div style="font-family:var(--serif);font-size:42px;color:var(--saffron)">1</div><p style="font-size:19px;line-height:1.4"><span data-l="en">Explore the demo</span><span data-l="es">Recorrer la demo</span></p></div>
+    <div><div style="font-family:var(--serif);font-size:42px;color:var(--saffron)">2</div><p style="font-size:19px;line-height:1.4"><span data-l="en">A conversation to agree on priorities</span><span data-l="es">Una conversación para acordar prioridades</span></p></div>
+    <div><div style="font-family:var(--serif);font-size:42px;color:var(--saffron)">3</div><p style="font-size:19px;line-height:1.4"><span data-l="en">Define the scope of the first stage</span><span data-l="es">Definir el alcance de la primera etapa</span></p></div>
+    <div><div style="font-family:var(--serif);font-size:42px;color:var(--saffron)">4</div><p style="font-size:19px;line-height:1.4"><span data-l="en">Start in January 2027</span><span data-l="es">Empezar en enero de 2027</span></p></div>
+  </div>
+  <h1 style="font-size:72px"><span data-l="en">Thank you</span><span data-l="es">Gracias</span></h1>
+  <p style="font-size:20px;color:#E9DCC6"><span data-l="en">Demo:</span><span data-l="es">Demo:</span> <a id="demoLink" href="../" style="color:#fff;border-bottom:2px solid var(--saffron);text-decoration:none">bihs-manager-demo.jorgebianchi.workers.dev</a></p>
+  <div class="foot"><span>Jorge Bianchi (Hari Kirtana dasa)</span><span>12</span></div>
+</section>
+
+</div>
+<div class="hint"><span data-l="en">← → to navigate</span><span data-l="es">← → para avanzar</span></div>
+<div class="ctrl">
+  <span id="count"></span>
+  <button data-lang="en">EN</button><button data-lang="es">ES</button>
+  <button id="fs" title="Fullscreen">⛶</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll(".slide")], stage=document.getElementById("stage");
+let i=0, lang="en";
+try{const q=new URLSearchParams(location.search);lang=q.get("lang")||localStorage.getItem("bm-deck-lang")||(navigator.language||"").startsWith("es")&&"es"||"en";const h=parseInt(location.hash.slice(1));if(h)i=Math.min(slides.length,Math.max(1,h))-1;}catch(e){}
+function setLang(l){lang=l==="es"?"es":"en";document.documentElement.lang=lang;document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));try{localStorage.setItem("bm-deck-lang",lang)}catch(e){}}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle("on",k===i));document.getElementById("count").textContent=(i+1)+" / "+slides.length;document.getElementById("prog").style.width=((i+1)/slides.length*100)+"%";history.replaceState(null,"","#"+(i+1));}
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720)*.96;stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener("resize",fit);
+addEventListener("hashchange",()=>{const h=parseInt(location.hash.slice(1));if(h&&h-1!==i)show(h-1)});
+let idleT;const wake=()=>{document.body.classList.remove("idle");clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add("idle"),2500)};addEventListener("mousemove",wake);wake();
+addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();show(i+1)}else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key==="Home")show(0);else if(e.key==="End")show(slides.length-1);else if(e.key==="f")toggleFs();});
+stage.addEventListener("click",e=>{if(e.target.closest("a"))return;const r=stage.getBoundingClientRect();show(e.clientX<r.left+r.width/3?i-1:i+1)});
+let tx=null;addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(d<0?i+1:i-1);tx=null});
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+document.getElementById("fs").onclick=toggleFs;
+if(/workers\.dev|pages\.dev/.test(location.host)||location.protocol==="https:"){const a=document.getElementById("demoLink");a.textContent=location.host;}
+setLang(lang);show(i);fit();
+</script>
+</body>
+</html>
