@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BIHS Manager · Demo</title>
+<meta name="description" content="Interactive mockup of BIHS Manager, an institutional management platform. All data shown is fictional.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2219%22 fill=%22%231F3A5F%22/%3E%3Cpath d=%22M20 8c3.2 4.4 4.8 8.4 4.8 12S23.2 27.6 20 32c-3.2-4.4-4.8-8.4-4.8-12S16.8 12.4 20 8z%22 fill=%22%23D9822B%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --saffron:#D9822B; --saffron-soft:#F3D9B8; --saffron-deep:#B3641A;
+  --blue:#1F3A5F; --blue-soft:#DCE4EE; --blue-mid:#4C6A8F;
+  --cream:#FAF5EC; --paper:#FFFDF8; --line:#E8DFCF;
+  --ink:#2B2A28; --muted:#6F6A61;
+  --sage:#5E8B6A; --sage-soft:#DDEBDF;
+  --clay:#B5523B; --clay-soft:#F3DCD4;
+  --gold:#C9A227; --gold-soft:#F4EAC6;
+  --serif:"Cormorant Garamond", Georgia, serif;
+  --sans:"Source Sans 3", system-ui, -apple-system, sans-serif;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(60,40,10,.05), 0 6px 24px rgba(60,40,10,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+.sample-band{background:var(--blue);color:#F7EBDA;font-size:12.5px;letter-spacing:.04em;text-align:center;padding:5px 16px}
+.sample-band b{color:var(--saffron-soft)}
+
+/* Header */
+header.top{display:flex;align-items:center;gap:16px;padding:14px 28px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--blue)}
+.brand-mark{width:38px;height:38px;flex:none}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1;letter-spacing:.01em}
+.brand-name small{display:block;font-family:var(--sans);font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.top-tools{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--cream)}
+.seg button{border:0;background:transparent;padding:5px 12px;font-size:13px;color:var(--muted);font-weight:600}
+.seg button.on{background:var(--blue);color:#fff}
+.select{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;color:var(--ink)}
+.tool-label{font-size:12px;color:var(--muted)}
+
+/* Layout */
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 100px)}
+nav.side{padding:24px 14px;border-right:1px solid var(--line);background:var(--paper)}
+nav.side a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500;margin-bottom:2px}
+nav.side a svg{width:18px;height:18px;flex:none;color:var(--blue-mid)}
+nav.side a:hover{background:var(--cream)}
+nav.side a.on{background:var(--saffron-soft);color:var(--blue)}
+nav.side a.on svg{color:var(--saffron-deep)}
+nav.side .nav-foot{margin-top:28px;padding:14px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+main{padding:32px 40px 64px;max-width:1280px;width:100%}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+h1{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.1;margin:0;color:var(--blue)}
+.subtitle{color:var(--muted);margin:6px 0 0}
+h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 14px;color:var(--blue)}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;font-weight:600}
+.role-note{background:var(--gold-soft);border:1px solid #E7D79C;color:#5B4A12;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:20px}
+
+/* Cards & grid */
+.grid{display:grid;gap:20px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-2-1{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);min-width:0}
+.kpi .label{font-size:13px;color:var(--muted);font-weight:500}
+.kpi .value{font-family:var(--serif);font-size:38px;font-weight:600;color:var(--blue);line-height:1.1;margin-top:4px}
+.kpi .hint{font-size:13px;color:var(--muted);margin-top:4px}
+.kpi .bar{margin-top:12px}
+.mt{margin-top:20px}
+.chart-box{position:relative;height:260px}
+.chart-box.sm{height:220px}
+
+/* Bars, pills */
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:99px;background:var(--saffron)}
+.bar.blue > i{background:var(--blue-mid)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
+.s-active{background:var(--blue-soft);color:var(--blue)}
+.s-planned{background:var(--gold-soft);color:#7A6215}
+.s-paused{background:#ECE7DE;color:#6F6A61}
+.s-completed,.s-done,.s-good,.s-yes{background:var(--sage-soft);color:#3F6B4B}
+.s-inprogress,.s-inuse{background:var(--saffron-soft);color:#8A4A10}
+.s-pending,.s-repair{background:var(--clay-soft);color:#8E3B27}
+.s-inactive,.s-retired{background:#ECE7DE;color:#6F6A61}
+.p-high{color:var(--clay);font-weight:600}
+.p-medium{color:var(--saffron-deep);font-weight:600}
+.p-low{color:var(--muted);font-weight:600}
+
+/* Tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--cream)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.who{display:flex;align-items:center;gap:10px}
+.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#fff;flex:none}
+.avatar.xs{width:22px;height:22px;font-size:9px;display:inline-grid;vertical-align:middle;margin-right:6px}
+.avatar.lg{width:72px;height:72px;font-size:24px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.locked{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-style:italic}
+.locked svg{width:14px;height:14px}
+
+/* Filters */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filters input,.filters select{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink)}
+.filters input{min-width:220px;flex:1;max-width:320px}
+.count{margin-left:auto;align-self:center;font-size:13px;color:var(--muted)}
+
+/* Timeline */
+.gantt{display:grid;grid-template-columns:200px 1fr;font-size:13.5px}
+.gantt .months{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--line);padding-bottom:6px;color:var(--muted);font-size:12px}
+.gantt .row-label{padding:9px 10px 9px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.gantt .row-label:hover{color:var(--saffron-deep)}
+.gantt .track{position:relative;border-bottom:1px dashed var(--line);background-image:linear-gradient(to right, var(--line) 1px, transparent 1px);background-size:calc(100%/12) 100%}
+.gantt .seg-bar{position:absolute;top:9px;height:18px;border-radius:6px;background:var(--blue-soft);overflow:hidden}
+.gantt .seg-bar i{display:block;height:100%;background:var(--blue-mid)}
+.gantt .seg-bar.st-planned{background:var(--gold-soft)}
+.gantt .seg-bar.st-planned i{background:var(--gold)}
+.gantt .seg-bar.st-paused{background:#ECE7DE}
+.gantt .seg-bar.st-paused i{background:#A59E91}
+.gantt .seg-bar.st-completed i{background:var(--sage)}
+.gantt .today{position:absolute;top:0;bottom:0;width:2px;background:var(--saffron);z-index:2}
+.gantt-wrap{overflow-x:auto}
+.gantt-inner{min-width:720px}
+
+/* Lists */
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.date-chip{flex:none;width:48px;text-align:center;border-radius:10px;background:var(--cream);border:1px solid var(--line);padding:4px 0;line-height:1.1}
+.date-chip b{display:block;font-family:var(--serif);font-size:20px;color:var(--blue)}
+.date-chip span{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.06em}
+
+/* Detail */
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);text-decoration:none;margin-bottom:10px}
+.back:hover{color:var(--blue)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);overflow:hidden}
+.facts > div{padding:16px 18px;border-right:1px solid var(--line)}
+.facts > div:last-child{border-right:0}
+.facts .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.facts .v{font-weight:600;margin-top:3px}
+.phase{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.phase:last-child{border-bottom:0}
+.phase .dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted)}
+.phase.done .dot{background:var(--sage);border-color:var(--sage);color:#fff}
+.phase.current .dot{border-color:var(--saffron);color:var(--saffron-deep)}
+.task{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.task:last-child{border-bottom:0}
+.check{width:18px;height:18px;border-radius:5px;border:1.5px solid #CFC5B3;flex:none;display:grid;place-items:center}
+.check.on{background:var(--sage);border-color:var(--sage)}
+.check.on::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.task.done span.t{color:var(--muted);text-decoration:line-through}
+.task .due{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 4px;font-size:13.5px;text-decoration:none;color:var(--ink)}
+.chip .avatar{width:24px;height:24px;font-size:10px}
+.profile-head{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.dl{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;font-size:14.5px}
+.dl dt{color:var(--muted)}
+.dl dd{margin:0;font-weight:500}
+
+/* Accreditation */
+.ring{width:150px;height:150px;position:relative;margin:4px auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .center b{font-family:var(--serif);font-size:38px;color:var(--blue);line-height:1}
+.ring .center span{font-size:12px;color:var(--muted)}
+.req-group{margin-bottom:6px}
+.req{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.req:last-child{border-bottom:0}
+.req .doc{font-size:12.5px;color:var(--muted)}
+.disclaimer{font-size:13px;color:var(--muted);font-style:italic}
+
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+footer.foot{padding:20px 40px 32px;color:var(--muted);font-size:12.5px}
+
+/* Responsive */
+@media (max-width:1100px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-2-1,.g3{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts > div:nth-child(2){border-right:0}
+  .facts > div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:820px){
+  header.top{padding:12px 16px;position:static}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  nav.side{position:sticky;top:0;z-index:15;display:flex;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);gap:4px}
+  nav.side a{white-space:nowrap;margin:0;padding:8px 12px}
+  nav.side .nav-foot{display:none}
+  main{padding:22px 16px 48px}
+  h1{font-size:30px}
+  .g2{grid-template-columns:minmax(0,1fr)}
+  .gantt{grid-template-columns:140px 1fr}
+  .dl{grid-template-columns:1fr;gap:2px}
+  .dl dd{margin-bottom:10px}
+  footer.foot{padding:16px}
+}
+@media (max-width:520px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .kpi .value{font-size:30px}
+  .card{padding:16px}
+  .brand-name{font-size:21px}
+  .brand-name small,.tool-label{display:none}
+  .filters input{min-width:0;max-width:none;width:100%}
+  .req{grid-template-columns:1fr auto}
+  .req .due-col{display:none}
+}
+</style>
+</head>
+<body>
+<div class="sample-band" data-i18n-html="band"></div>
+<header class="top">
+  <a class="brand" href="#dashboard" aria-label="BIHS Manager">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="19" fill="#1F3A5F"/>
+      <path d="M20 8c3.2 4.4 4.8 8.4 4.8 12S23.2 27.6 20 32c-3.2-4.4-4.8-8.4-4.8-12S16.8 12.4 20 8z" fill="#D9822B"/>
+      <path d="M8.5 22c3.6-1.2 7.3-.6 11.5 3.2 4.2-3.8 7.9-4.4 11.5-3.2-2.2 4.6-6.4 7.4-11.5 7.4S10.7 26.6 8.5 22z" fill="#F3D9B8"/>
+    </svg>
+    <span class="brand-name">BIHS Manager<small>Bhaktivedanta Institute for Higher Studies</small></span>
+  </a>
+  <div class="top-tools">
+    <span class="tool-label" data-i18n="viewAs"></span>
+    <select class="select" id="roleSel" aria-label="Role">
+      <option value="director"></option>
+      <option value="admin"></option>
+      <option value="collab"></option>
+    </select>
+    <div class="seg" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="es">ES</button>
+    </div>
+  </div>
+</header>
+<div class="shell">
+  <nav class="side" id="nav"></nav>
+  <main id="app"></main>
+</div>
+<footer class="foot" data-i18n="footer"></footer>
+
+<script>
+/* ---------- i18n ---------- */
+const STR = {
+  en:{
+    band:"<b>Demo</b> · Interactive mockup with fictional sample data. People, amounts and projects are illustrative only.",
+    viewAs:"Viewing as", r_director:"Director", r_admin:"Administrative staff", r_collab:"Collaborator (S. Lentini)",
+    footer:"BIHS Manager · Demo · Proposal for the Bhaktivedanta Institute for Higher Studies · All data is fictional.",
+    nav_dashboard:"Dashboard", nav_projects:"Projects", nav_people:"People", nav_finances:"Finances", nav_inventory:"Inventory", nav_accreditation:"Accreditation", nav_profile:"My profile",
+    navFoot:"Fiscal year 2027 · Figures in USD",
+    dash_title:"Good morning", dash_sub:"An overview of the Institute’s projects, people and resources.",
+    k_projects:"Active projects", k_projects_h:"{n} in total · completed: {c}",
+    k_people:"Active people", k_people_h:"{n} registered, {c} countries",
+    k_budget:"Budget executed", k_budget_h:"{s} of {b} assigned",
+    k_accr:"Accreditation", k_accr_h:"{d} of {t} requirements met",
+    c_status:"Projects by status", c_budget:"Budget vs. spent", c_flow:"Income and expenses, 2027",
+    timeline:"Timeline 2027", upcoming:"Upcoming milestones", today:"Today",
+    st_active:"Active", st_planned:"Planned", st_paused:"Paused", st_completed:"Completed",
+    pr_high:"High", pr_medium:"Medium", pr_low:"Low",
+    budget:"Budget", spent:"Spent", income:"Income", expenses:"Expenses",
+    proj_title:"Projects", proj_sub:"Every project with its phases, people, dates and budget.",
+    th_project:"Project", th_lead:"Lead", th_status:"Status", th_priority:"Priority", th_progress:"Progress", th_dates:"Dates", th_budget:"Budget",
+    back_projects:"All projects", back_people:"People",
+    f_start:"Start", f_end:"End", f_lead:"Lead", f_priority:"Priority",
+    objective:"Objective", phases:"Phases", milestones:"Milestones", team:"Team", tasks:"Tasks", budgetUse:"Budget use", remaining:"Remaining", ofBudget:"of budget",
+    people_title:"People", people_sub:"Everyone associated with the Institute, by role and status.",
+    search:"Search by name or country…", allRoles:"All roles", allStatus:"All statuses", nPeople:"{n} people",
+    th_name:"Name", th_role:"Role", th_country:"Country", th_since:"Since", th_projects:"Projects", th_payment:"Payment",
+    role_director:"Director", role_admin:"Administrative", role_sysadmin:"Administrator", role_faculty:"Faculty", role_volunteer:"Volunteer",
+    s_active:"Active", s_inactive:"Inactive",
+    restricted:"Restricted", noPay:"Unpaid",
+    perMonth:"/ month", perYear:"/ year", perSession:"/ session",
+    profile:"Profile", contact:"Contact", email:"Email", phone:"Phone", country:"Country", joined:"Joined", status:"Status",
+    compensation:"Compensation", payment:"Payment", travel:"Travel support", travelYes:"Yes, flights and lodging for events", travelNo:"No",
+    participates:"Participates in", documents:"Documents", sensitiveNote:"Sensitive information is visible only to authorized roles.",
+    fin_title:"Finances", fin_sub:"Income and expenses for 2027, by month, category and source.",
+    k_income:"Income to date", k_expense:"Expenses to date", k_balance:"Balance", k_recurring:"Recurring donors",
+    k_recurring_h:"{a} per month on average",
+    c_expcat:"Expenses by category", c_incsrc:"Income by source", recent:"Recent movements",
+    th_date:"Date", th_concept:"Concept", th_category:"Category", th_amount:"Amount", th_linked:"Linked to",
+    inv_title:"Infrastructure & inventory", inv_sub:"Spaces, equipment and materials, with condition and the person responsible.",
+    k_items:"Registered items", k_value:"Total value", k_repair:"Need attention", k_spaces:"Spaces",
+    th_item:"Item", th_type:"Type", th_location:"Location", th_resp:"Responsible", th_purchased:"Purchased", th_value:"Value", th_condition:"Condition",
+    allTypes:"All types", allConditions:"All conditions",
+    t_space:"Space", t_equipment:"Equipment", t_hardware:"Hardware", t_furniture:"Furniture", t_material:"Material",
+    c_good:"Good", c_inuse:"In use", c_repair:"Needs repair", c_retired:"Retired",
+    acc_title:"Accreditation", acc_sub:"The path toward offering officially recognized master’s programs.",
+    acc_progress:"Overall progress", acc_next:"Next deadlines", acc_note:"Sample checklist for illustration. Actual requirements will be confirmed with the accrediting body.",
+    req_done:"Done", req_inprogress:"In progress", req_pending:"Pending", doc:"Document", due:"Due",
+    collabNote:"As a collaborator, Sofía sees only her own projects, her tasks and her profile. Finances, salaries and the full directory stay hidden.",
+    adminNote:"Administrative staff see the modules assigned to them. Payments and salaries are hidden unless that permission is granted.",
+    myProjects:"My projects", myTasks:"My tasks",
+    hello:"Hello, {n}",
+  },
+  es:{
+    band:"<b>Demo</b> · Maqueta interactiva con datos de ejemplo ficticios. Las personas, los montos y los proyectos son ilustrativos.",
+    viewAs:"Ver como", r_director:"Dirección", r_admin:"Equipo administrativo", r_collab:"Colaboradora (S. Lentini)",
+    footer:"BIHS Manager · Demo · Propuesta para el Bhaktivedanta Institute for Higher Studies · Todos los datos son ficticios.",
+    nav_dashboard:"Tablero", nav_projects:"Proyectos", nav_people:"Personas", nav_finances:"Finanzas", nav_inventory:"Inventario", nav_accreditation:"Habilitación", nav_profile:"Mi ficha",
+    navFoot:"Ejercicio 2027 · Montos en USD",
+    dash_title:"Buen día", dash_sub:"Una mirada general a los proyectos, las personas y los recursos del Instituto.",
+    k_projects:"Proyectos activos", k_projects_h:"{n} en total · terminados: {c}",
+    k_people:"Personas activas", k_people_h:"{n} registradas, {c} países",
+    k_budget:"Presupuesto ejecutado", k_budget_h:"{s} de {b} asignados",
+    k_accr:"Habilitación", k_accr_h:"{d} de {t} requisitos cumplidos",
+    c_status:"Proyectos por estado", c_budget:"Presupuesto y gasto", c_flow:"Ingresos y gastos, 2027",
+    timeline:"Cronograma 2027", upcoming:"Próximos hitos", today:"Hoy",
+    st_active:"En curso", st_planned:"Planificado", st_paused:"En pausa", st_completed:"Terminado",
+    pr_high:"Alta", pr_medium:"Media", pr_low:"Baja",
+    budget:"Presupuesto", spent:"Gastado", income:"Ingresos", expenses:"Gastos",
+    proj_title:"Proyectos", proj_sub:"Cada proyecto con sus fases, personas, fechas y presupuesto.",
+    th_project:"Proyecto", th_lead:"Responsable", th_status:"Estado", th_priority:"Prioridad", th_progress:"Avance", th_dates:"Fechas", th_budget:"Presupuesto",
+    back_projects:"Todos los proyectos", back_people:"Personas",
+    f_start:"Inicio", f_end:"Fin", f_lead:"Responsable", f_priority:"Prioridad",
+    objective:"Objetivo", phases:"Fases", milestones:"Hitos", team:"Equipo", tasks:"Tareas", budgetUse:"Uso del presupuesto", remaining:"Disponible", ofBudget:"del presupuesto",
+    people_title:"Personas", people_sub:"Todas las personas asociadas al Instituto, por rol y estado.",
+    search:"Buscar por nombre o país…", allRoles:"Todos los roles", allStatus:"Todos los estados", nPeople:"{n} personas",
+    th_name:"Nombre", th_role:"Rol", th_country:"País", th_since:"Desde", th_projects:"Proyectos", th_payment:"Pago",
+    role_director:"Dirección", role_admin:"Administrativo", role_sysadmin:"Administrador", role_faculty:"Docente", role_volunteer:"Colaborador",
+    s_active:"Activo", s_inactive:"Inactivo",
+    restricted:"Restringido", noPay:"Sin retribución",
+    perMonth:"/ mes", perYear:"/ año", perSession:"/ clase",
+    profile:"Ficha", contact:"Contacto", email:"Email", phone:"Teléfono", country:"País", joined:"Alta", status:"Estado",
+    compensation:"Retribución", payment:"Pago", travel:"Ayuda para viajes", travelYes:"Sí, pasajes y alojamiento para eventos", travelNo:"No",
+    participates:"Participa en", documents:"Documentos", sensitiveNote:"La información sensible solo la ven los roles autorizados.",
+    fin_title:"Finanzas", fin_sub:"Ingresos y gastos de 2027, por mes, categoría y origen.",
+    k_income:"Ingresos del año", k_expense:"Gastos del año", k_balance:"Saldo", k_recurring:"Donantes recurrentes",
+    k_recurring_h:"{a} por mes en promedio",
+    c_expcat:"Gastos por categoría", c_incsrc:"Ingresos por origen", recent:"Últimos movimientos",
+    th_date:"Fecha", th_concept:"Concepto", th_category:"Categoría", th_amount:"Monto", th_linked:"Asociado a",
+    inv_title:"Infraestructura e inventario", inv_sub:"Espacios, equipos y materiales, con su estado y la persona responsable.",
+    k_items:"Bienes registrados", k_value:"Valor total", k_repair:"Requieren atención", k_spaces:"Espacios",
+    th_item:"Bien", th_type:"Tipo", th_location:"Ubicación", th_resp:"Responsable", th_purchased:"Compra", th_value:"Valor", th_condition:"Estado",
+    allTypes:"Todos los tipos", allConditions:"Todos los estados",
+    t_space:"Espacio", t_equipment:"Equipo", t_hardware:"Hardware", t_furniture:"Mobiliario", t_material:"Material",
+    c_good:"Bueno", c_inuse:"En uso", c_repair:"A reparar", c_retired:"De baja",
+    acc_title:"Habilitación", acc_sub:"El camino hacia los programas de maestría con reconocimiento oficial.",
+    acc_progress:"Avance general", acc_next:"Próximos plazos", acc_note:"Checklist de ejemplo. Los requisitos reales se confirman con el organismo que otorga la habilitación.",
+    req_done:"Cumplido", req_inprogress:"En curso", req_pending:"Pendiente", doc:"Documento", due:"Plazo",
+    collabNote:"Como colaboradora, Sofía ve solo sus proyectos, sus tareas y su ficha. Las finanzas, los pagos y el padrón completo quedan ocultos.",
+    adminNote:"El equipo administrativo ve los módulos que tiene asignados. Los pagos y sueldos quedan ocultos salvo que tenga ese permiso.",
+    myProjects:"Mis proyectos", myTasks:"Mis tareas",
+    hello:"Hola, {n}",
+  }
+};
+let lang = "en", role = "director";
+try{ const q=new URLSearchParams(location.search); lang = q.get("lang") || localStorage.getItem("bm-lang") || "en"; role = q.get("role") || "director"; }catch(e){}
+if(!STR[lang]) lang="en";
+const t = (k, v={}) => (STR[lang][k] ?? STR.en[k] ?? k).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
+const L = o => (o && typeof o==="object") ? (o[lang] ?? o.en) : o;
+const money = n => new Intl.NumberFormat(lang==="es"?"es-AR":"en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n);
+const num = n => new Intl.NumberFormat(lang==="es"?"es-AR":"en-US").format(n);
+const fdate = (d,opt={day:"numeric",month:"short",year:"numeric"}) => new Intl.DateTimeFormat(lang==="es"?"es-AR":"en-US",opt).format(new Date(d+"T12:00:00"));
+const TODAY = "2027-06-14";
+
+/* ---------- Sample data (fictional) ---------- */
+const PEOPLE = [
+ {id:"u1", name:"Elena Marsh", role:"director", status:"active", country:{en:"United States",es:"Estados Unidos"}, joined:"2019-03-01", pay:{a:3200,f:"m"}, travel:true, email:"e.marsh@example.org", phone:"+1 352 555 0101"},
+ {id:"u2", name:"Tomás Ibarra", role:"admin", status:"active", country:{en:"Argentina",es:"Argentina"}, joined:"2022-08-15", pay:{a:1800,f:"m"}, travel:false, email:"t.ibarra@example.org", phone:"+54 9 2983 555 010"},
+ {id:"u3", name:"Priya Natarajan", role:"faculty", status:"active", country:{en:"India",es:"India"}, joined:"2020-01-20", pay:{a:450,f:"s"}, travel:true, email:"p.natarajan@example.org", phone:"+91 98 5550 0103"},
+ {id:"u4", name:"Daniel Okafor", role:"faculty", status:"active", country:{en:"United States",es:"Estados Unidos"}, joined:"2021-09-10", pay:{a:450,f:"s"}, travel:false, email:"d.okafor@example.org", phone:"+1 352 555 0104"},
+ {id:"u5", name:"Sofía Lentini", role:"volunteer", status:"active", country:{en:"Italy",es:"Italia"}, joined:"2023-02-05", pay:null, travel:false, email:"s.lentini@example.org", phone:"+39 333 555 0105"},
+ {id:"u6", name:"Marcus Hale", role:"sysadmin", status:"active", country:{en:"United States",es:"Estados Unidos"}, joined:"2021-05-12", pay:{a:1500,f:"m"}, travel:false, email:"m.hale@example.org", phone:"+1 352 555 0106"},
+ {id:"u7", name:"Lucía Benítez", role:"volunteer", status:"active", country:{en:"Spain",es:"España"}, joined:"2024-04-18", pay:null, travel:false, email:"l.benitez@example.org", phone:"+34 611 555 107"},
+ {id:"u8", name:"Arjun Mehta", role:"faculty", status:"active", country:{en:"United Kingdom",es:"Reino Unido"}, joined:"2020-11-02", pay:{a:500,f:"s"}, travel:true, email:"a.mehta@example.org", phone:"+44 7700 555 108"},
+ {id:"u9", name:"Clara Dumont", role:"volunteer", status:"active", country:{en:"France",es:"Francia"}, joined:"2025-01-09", pay:null, travel:false, email:"c.dumont@example.org", phone:"+33 6 55 50 01 09"},
+ {id:"u10", name:"Rafael Costa", role:"faculty", status:"active", country:{en:"Brazil",es:"Brasil"}, joined:"2022-03-21", pay:{a:400,f:"s"}, travel:true, email:"r.costa@example.org", phone:"+55 11 95550 0110"},
+ {id:"u11", name:"Hannah Weiss", role:"admin", status:"active", country:{en:"United States",es:"Estados Unidos"}, joined:"2023-06-01", pay:{a:1600,f:"m"}, travel:false, email:"h.weiss@example.org", phone:"+1 352 555 0111"},
+ {id:"u12", name:"Kenji Sato", role:"volunteer", status:"inactive", country:{en:"Japan",es:"Japón"}, joined:"2021-07-30", pay:null, travel:false, email:"k.sato@example.org", phone:"+81 90 5550 0112"},
+ {id:"u13", name:"Mariana Rocha", role:"volunteer", status:"active", country:{en:"Brazil",es:"Brasil"}, joined:"2024-10-11", pay:null, travel:true, email:"m.rocha@example.org", phone:"+55 21 95550 0113"},
+ {id:"u14", name:"Oliver Grant", role:"director", status:"active", country:{en:"United States",es:"Estados Unidos"}, joined:"2019-03-01", pay:{a:2900,f:"m"}, travel:true, email:"o.grant@example.org", phone:"+1 352 555 0114"},
+ {id:"u15", name:"Ana Petrova", role:"faculty", status:"inactive", country:{en:"Bulgaria",es:"Bulgaria"}, joined:"2020-05-14", pay:null, travel:false, email:"a.petrova@example.org", phone:"+359 88 555 0115"},
+ {id:"u16", name:"Samuel Reyes", role:"volunteer", status:"active", country:{en:"Mexico",es:"México"}, joined:"2025-03-03", pay:null, travel:false, email:"s.reyes@example.org", phone:"+52 55 5550 0116"},
+ {id:"u17", name:"Isabel Navarro", role:"volunteer", status:"active", country:{en:"Argentina",es:"Argentina"}, joined:"2024-08-22", pay:null, travel:false, email:"i.navarro@example.org", phone:"+54 9 11 5550 0117"},
+ {id:"u18", name:"Noah Fischer", role:"faculty", status:"active", country:{en:"Germany",es:"Alemania"}, joined:"2023-09-05", pay:{a:450,f:"s"}, travel:true, email:"n.fischer@example.org", phone:"+49 151 5550 0118"},
+];
+const P = id => PEOPLE.find(p=>p.id===id);
+
+const PROJECTS = [
+ {id:"p1", name:{en:"Accreditation application",es:"Solicitud de habilitación"}, status:"active", priority:"high", lead:"u14", start:"2027-01-11", end:"2027-12-15", budget:18000, spent:6400, progress:42,
+  goal:{en:"Prepare and submit the full application to offer a master’s program with official recognition.",es:"Preparar y presentar la solicitud completa para dictar una maestría con reconocimiento oficial."},
+  team:["u14","u2","u11","u8"],
+  phases:[[{en:"Requirements review",es:"Revisión de requisitos"},100],[{en:"Institutional documents",es:"Documentos institucionales"},80],[{en:"Academic plan & faculty files",es:"Plan académico y legajos docentes"},35],[{en:"Submission & site visit",es:"Presentación y visita"},0]],
+  miles:[["2027-07-30",{en:"Faculty files complete",es:"Legajos docentes completos"}],["2027-10-01",{en:"Application submitted",es:"Solicitud presentada"}]],
+  tasks:[[{en:"Collect faculty CVs and degrees",es:"Reunir CV y títulos docentes"},"u11","2027-06-30",false],[{en:"Draft financial sustainability plan",es:"Redactar plan de sostenibilidad"},"u2","2027-07-15",false],[{en:"Board approval of bylaws update",es:"Aprobación del estatuto por el Board"},"u14","2027-05-20",true]]},
+ {id:"p2", name:{en:"Master’s program design",es:"Diseño del programa de maestría"}, status:"active", priority:"high", lead:"u8", start:"2027-02-01", end:"2027-11-30", budget:12000, spent:4900, progress:46,
+  goal:{en:"Design the curriculum, credits and learning outcomes of a master’s program in science and philosophy.",es:"Diseñar el plan de estudios, los créditos y los resultados de aprendizaje de una maestría en ciencia y filosofía."},
+  team:["u8","u3","u4","u18","u10"],
+  phases:[[{en:"Program outline",es:"Esquema del programa"},100],[{en:"Course syllabi",es:"Programas de las materias"},60],[{en:"Peer review",es:"Revisión de pares"},0],[{en:"Final approval",es:"Aprobación final"},0]],
+  miles:[["2027-06-28",{en:"Syllabi first draft",es:"Primer borrador de programas"}],["2027-09-15",{en:"External peer review",es:"Revisión externa de pares"}]],
+  tasks:[[{en:"Consciousness studies syllabus",es:"Programa de estudios de la conciencia"},"u3","2027-06-25",false],[{en:"Philosophy of science syllabus",es:"Programa de filosofía de la ciencia"},"u18","2027-06-25",true],[{en:"Credit hours table",es:"Tabla de horas y créditos"},"u4","2027-07-10",false]]},
+ {id:"p3", name:{en:"Summer lecture series 2027",es:"Ciclo de charlas de verano 2027"}, status:"active", priority:"medium", lead:"u4", start:"2027-03-01", end:"2027-08-31", budget:9500, spent:4300, progress:55,
+  goal:{en:"Host eight public lectures with guest speakers, in person and online.",es:"Organizar ocho charlas abiertas con invitados, presenciales y en línea."},
+  team:["u4","u5","u7","u9","u16"],
+  phases:[[{en:"Speakers & program",es:"Oradores y programa"},100],[{en:"Promotion",es:"Difusión"},90],[{en:"Lectures (8)",es:"Charlas (8)"},38],[{en:"Recordings & archive",es:"Grabaciones y archivo"},10]],
+  miles:[["2027-06-21",{en:"Lecture 4 of 8",es:"Charla 4 de 8"}],["2027-08-23",{en:"Closing lecture",es:"Charla de cierre"}]],
+  tasks:[[{en:"Book venue for July lectures",es:"Reservar sala para las charlas de julio"},"u5","2027-06-18",false],[{en:"Edit recording of lecture 3",es:"Editar la grabación de la charla 3"},"u9","2027-06-20",false],[{en:"Send newsletter announcement",es:"Enviar anuncio en el newsletter"},"u7","2027-06-12",true]]},
+ {id:"p4", name:{en:"Library cataloguing",es:"Catalogación de la biblioteca"}, status:"paused", priority:"low", lead:"u17", start:"2027-02-15", end:"2027-10-31", budget:3000, spent:850, progress:30,
+  goal:{en:"Catalogue the reference library so it can be searched online.",es:"Catalogar la biblioteca de consulta para que pueda buscarse en línea."},
+  team:["u17","u12"],
+  phases:[[{en:"Inventory of shelves",es:"Relevamiento de estantes"},100],[{en:"Cataloguing",es:"Catalogación"},20],[{en:"Online search",es:"Búsqueda en línea"},0]],
+  miles:[["2027-09-01",{en:"Half of the collection catalogued",es:"Mitad de la colección catalogada"}]],
+  tasks:[[{en:"Choose cataloguing software",es:"Elegir software de catalogación"},"u17","2027-07-01",false]]},
+ {id:"p5", name:{en:"Online course platform",es:"Plataforma de cursos en línea"}, status:"planned", priority:"medium", lead:"u6", start:"2027-07-15", end:"2027-12-20", budget:7000, spent:0, progress:0,
+  goal:{en:"Offer recorded courses with enrollment and certificates.",es:"Ofrecer cursos grabados con inscripción y certificados."},
+  team:["u6","u3","u13"],
+  phases:[[{en:"Requirements",es:"Requisitos"},0],[{en:"Setup",es:"Puesta en marcha"},0],[{en:"Pilot course",es:"Curso piloto"},0]],
+  miles:[["2027-10-15",{en:"Pilot course opens",es:"Abre el curso piloto"}]],
+  tasks:[[{en:"Compare platform options",es:"Comparar opciones de plataforma"},"u6","2027-07-31",false]]},
+ {id:"p6", name:{en:"International research symposium",es:"Simposio internacional de investigación"}, status:"active", priority:"high", lead:"u1", start:"2027-02-01", end:"2027-10-22", budget:24000, spent:11800, progress:48,
+  goal:{en:"Bring together researchers from several countries for a two-day symposium on consciousness and science.",es:"Reunir a investigadores de varios países en un simposio de dos días sobre conciencia y ciencia."},
+  team:["u1","u2","u3","u10","u13","u5","u9"],
+  phases:[[{en:"Call for papers",es:"Convocatoria de trabajos"},100],[{en:"Venue & logistics",es:"Sede y logística"},70],[{en:"Program & travel",es:"Programa y viajes"},40],[{en:"Symposium days",es:"Días del simposio"},0],[{en:"Proceedings",es:"Actas"},0]],
+  miles:[["2027-06-30",{en:"Program published",es:"Programa publicado"}],["2027-08-15",{en:"Speaker flights booked",es:"Pasajes de oradores comprados"}],["2027-10-21",{en:"Symposium opens",es:"Apertura del simposio"}]],
+  tasks:[[{en:"Confirm keynote speakers",es:"Confirmar oradores principales"},"u1","2027-06-20",false],[{en:"Catering quotes",es:"Presupuestos de catering"},"u2","2027-06-25",false],[{en:"Registration form online",es:"Formulario de inscripción en línea"},"u13","2027-06-10",true],[{en:"Visa invitation letters",es:"Cartas de invitación para visas"},"u5","2027-07-05",false]]},
+ {id:"p7", name:{en:"Research journal, first issue",es:"Revista de investigación, primer número"}, status:"active", priority:"medium", lead:"u18", start:"2027-01-15", end:"2027-09-30", budget:4500, spent:2900, progress:64,
+  goal:{en:"Publish the first peer-reviewed issue of the Institute’s journal.",es:"Publicar el primer número con referato de la revista del Instituto."},
+  team:["u18","u8","u15"],
+  phases:[[{en:"Editorial board",es:"Comité editorial"},100],[{en:"Submissions & review",es:"Envíos y referato"},85],[{en:"Editing & layout",es:"Edición y diagramación"},20],[{en:"Publication",es:"Publicación"},0]],
+  miles:[["2027-07-20",{en:"Accepted papers final",es:"Artículos aceptados finales"}],["2027-09-30",{en:"Issue published",es:"Número publicado"}]],
+  tasks:[[{en:"Second round of reviews",es:"Segunda ronda de referato"},"u8","2027-06-30",false],[{en:"Cover design",es:"Diseño de tapa"},"u15","2027-07-15",false]]},
+ {id:"p8", name:{en:"Seminar room upgrade",es:"Mejora de la sala de seminarios"}, status:"completed", priority:"medium", lead:"u6", start:"2027-01-05", end:"2027-04-30", budget:6000, spent:5750, progress:100,
+  goal:{en:"Equip the seminar room for hybrid classes.",es:"Equipar la sala de seminarios para clases híbridas."},
+  team:["u6","u2"],
+  phases:[[{en:"Purchase",es:"Compra"},100],[{en:"Installation",es:"Instalación"},100],[{en:"Training",es:"Capacitación"},100]],
+  miles:[["2027-04-28",{en:"Room ready for hybrid classes",es:"Sala lista para clases híbridas"}]],
+  tasks:[[{en:"Install camera and microphones",es:"Instalar cámara y micrófonos"},"u6","2027-04-15",true]]},
+];
+const projectsOf = uid => PROJECTS.filter(p=>p.team.includes(uid));
+
+const MONTHS = ["2027-01","2027-02","2027-03","2027-04","2027-05","2027-06"];
+const INCOME = [14200,12800,16900,15100,18400,13600];
+const EXPENSE = [13100,13900,14600,16200,15800,12900];
+const EXP_CAT = [[{en:"Staff & stipends",es:"Personal y honorarios"},34200],[{en:"Projects",es:"Proyectos"},21700],[{en:"Fixed services",es:"Servicios fijos"},12900],[{en:"Travel",es:"Viáticos y pasajes"},8800],[{en:"Events",es:"Eventos"},6400],[{en:"Equipment",es:"Equipamiento"},2500]];
+const INC_SRC = [[{en:"Donations",es:"Donaciones"},31800],[{en:"Recurring donors",es:"Donantes recurrentes"},22600],[{en:"Course fees",es:"Aranceles de cursos"},16400],[{en:"Grants",es:"Subsidios"},12000],[{en:"Event income",es:"Recaudación de eventos"},8200]];
+const MOVES = [
+ ["2027-06-12",{en:"Monthly recurring donations",es:"Donaciones recurrentes del mes"},{en:"Recurring donors",es:"Donantes recurrentes"},3780,null],
+ ["2027-06-10",{en:"Symposium venue deposit",es:"Seña de la sede del simposio"},{en:"Events",es:"Eventos"},-2400,"p6"],
+ ["2027-06-08",{en:"Summer lecture series — registrations",es:"Ciclo de verano: inscripciones"},{en:"Course fees",es:"Aranceles de cursos"},1260,"p3"],
+ ["2027-06-05",{en:"Internet and phone lines",es:"Internet y líneas telefónicas"},{en:"Fixed services",es:"Servicios fijos"},-410,null],
+ ["2027-06-03",{en:"Flight for visiting faculty",es:"Pasaje de docente invitado"},{en:"Travel",es:"Viáticos y pasajes"},-1150,"p2"],
+ ["2027-06-02",{en:"Journal layout (freelance)",es:"Diagramación de la revista"},{en:"Projects",es:"Proyectos"},-600,"p7"],
+ ["2027-06-01",{en:"Foundation grant, 2nd installment",es:"Subsidio de fundación, 2.ª cuota"},{en:"Grants",es:"Subsidios"},4000,"p1"],
+ ["2027-05-30",{en:"Software subscriptions",es:"Suscripciones de software"},{en:"Fixed services",es:"Servicios fijos"},-185,null],
+];
+const INVENTORY = [
+ {n:{en:"Seminar room",es:"Sala de seminarios"}, type:"space", loc:{en:"Main building, 1st floor",es:"Edificio principal, 1.er piso"}, resp:"u6", date:"2018-06-01", value:0, cond:"good"},
+ {n:{en:"Reference library",es:"Biblioteca de consulta"}, type:"space", loc:{en:"Main building, 2nd floor",es:"Edificio principal, 2.º piso"}, resp:"u17", date:"2018-06-01", value:0, cond:"good"},
+ {n:{en:"Community hall",es:"Salón comunitario"}, type:"space", loc:{en:"Annex",es:"Anexo"}, resp:"u2", date:"2020-02-01", value:0, cond:"repair"},
+ {n:{en:"Hybrid class kit (camera + mics)",es:"Kit de clases híbridas (cámara y micrófonos)"}, type:"equipment", loc:{en:"Seminar room",es:"Sala de seminarios"}, resp:"u6", date:"2027-04-10", value:2850, cond:"inuse"},
+ {n:{en:"Projector, 4,000 lumens",es:"Proyector de 4.000 lúmenes"}, type:"equipment", loc:{en:"Seminar room",es:"Sala de seminarios"}, resp:"u6", date:"2023-03-14", value:1100, cond:"good"},
+ {n:{en:"Portable sound system",es:"Equipo de sonido portátil"}, type:"equipment", loc:{en:"Storage room",es:"Depósito"}, resp:"u4", date:"2021-09-02", value:1450, cond:"repair"},
+ {n:{en:"Laptops (3)",es:"Notebooks (3)"}, type:"hardware", loc:{en:"Office",es:"Oficina"}, resp:"u6", date:"2024-01-22", value:3300, cond:"inuse"},
+ {n:{en:"Office printer",es:"Impresora de oficina"}, type:"hardware", loc:{en:"Office",es:"Oficina"}, resp:"u11", date:"2022-05-09", value:480, cond:"good"},
+ {n:{en:"Wi-Fi access points (4)",es:"Puntos de acceso Wi-Fi (4)"}, type:"hardware", loc:{en:"Main building",es:"Edificio principal"}, resp:"u6", date:"2025-02-17", value:720, cond:"inuse"},
+ {n:{en:"Folding chairs (60)",es:"Sillas plegables (60)"}, type:"furniture", loc:{en:"Community hall",es:"Salón comunitario"}, resp:"u2", date:"2020-02-15", value:1800, cond:"good"},
+ {n:{en:"Bookshelves (12)",es:"Bibliotecas (12)"}, type:"furniture", loc:{en:"Reference library",es:"Biblioteca de consulta"}, resp:"u17", date:"2018-07-01", value:2400, cond:"good"},
+ {n:{en:"Old video camera",es:"Cámara de video antigua"}, type:"equipment", loc:{en:"Storage room",es:"Depósito"}, resp:"u6", date:"2015-10-03", value:150, cond:"retired"},
+ {n:{en:"Printed course materials",es:"Material impreso de cursos"}, type:"material", loc:{en:"Office",es:"Oficina"}, resp:"u11", date:"2027-03-01", value:390, cond:"inuse"},
+];
+const ACCR = [
+ [{en:"Institutional",es:"Institucional"},[
+   [{en:"Mission and governance statement",es:"Declaración de misión y gobierno"},"done","2027-03-01",{en:"Bylaws (approved)",es:"Estatuto (aprobado)"}],
+   [{en:"Organizational chart and roles",es:"Organigrama y funciones"},"done","2027-04-15",{en:"Org chart v2",es:"Organigrama v2"}],
+   [{en:"Strategic plan, five years",es:"Plan estratégico a cinco años"},"inprogress","2027-07-31",{en:"Draft 3",es:"Borrador 3"}]]],
+ [{en:"Academic",es:"Académico"},[
+   [{en:"Program curriculum and credits",es:"Plan de estudios y créditos"},"inprogress","2027-08-30",{en:"Linked to: Master’s program design",es:"Vinculado a: Diseño de la maestría"}],
+   [{en:"Admission and graduation policies",es:"Políticas de admisión y egreso"},"pending","2027-08-15",null],
+   [{en:"Academic records system",es:"Sistema de registros académicos"},"inprogress","2027-07-15",{en:"BIHS Manager · Academic module",es:"BIHS Manager · Módulo académico"}]]],
+ [{en:"Faculty",es:"Docentes"},[
+   [{en:"Faculty files with degrees",es:"Legajos docentes con títulos"},"inprogress","2027-07-30",{en:"5 of 9 complete",es:"5 de 9 completos"}],
+   [{en:"Faculty handbook",es:"Manual docente"},"pending","2027-09-01",null]]],
+ [{en:"Finance & facilities",es:"Finanzas e instalaciones"},[
+   [{en:"Financial statements, last two years",es:"Estados contables de los dos últimos años"},"done","2027-05-10",{en:"Statements 2025–2026",es:"Estados 2025–2026"}],
+   [{en:"Facilities and library description",es:"Descripción de instalaciones y biblioteca"},"done","2027-05-30",{en:"Facilities report",es:"Informe de instalaciones"}],
+   [{en:"Student services and complaints policy",es:"Servicios al alumno y política de reclamos"},"pending","2027-09-15",null],
+   [{en:"Application form and fees",es:"Formulario de solicitud y aranceles"},"pending","2027-10-01",null]]],
+];
+
+/* ---------- helpers ---------- */
+const COLORS = ["#1F3A5F","#D9822B","#5E8B6A","#C9A227","#8E5B7A","#4C6A8F","#B5523B"];
+const avatarColor = id => COLORS[parseInt(id.slice(1))%COLORS.length];
+const initials = n => n.split(" ").map(x=>x[0]).slice(0,2).join("");
+const av = (p,cls="") => `<span class="avatar ${cls}" style="background:${avatarColor(p.id)}">${initials(p.name)}</span>`;
+const pill = (cls,txt) => `<span class="pill s-${cls}">${txt}</span>`;
+const bar = (v,cls="") => `<div class="bar ${cls}"><i style="width:${Math.min(100,v)}%"></i></div>`;
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const canSeePay = () => role==="director";
+const lockIcon = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>`;
+const locked = () => `<span class="locked">${lockIcon}${t("restricted")}</span>`;
+const payTxt = p => {
+  if(!p.pay) return `<span class="muted">${t("noPay")}</span>`;
+  if(!canSeePay()) return locked();
+  return money(p.pay.a)+" "+t(p.pay.f==="m"?"perMonth":"perSession");
+};
+let charts = [];
+const killCharts = () => { charts.forEach(c=>c.destroy()); charts=[]; };
+Chart.defaults.font.family = '"Source Sans 3", system-ui, sans-serif';
+Chart.defaults.color = "#6F6A61";
+Chart.defaults.plugins.legend.labels.boxWidth = 10;
+Chart.defaults.plugins.legend.labels.boxHeight = 10;
+Chart.defaults.animation.duration = 500;
+
+/* ---------- navigation ---------- */
+const ICONS = {
+ dashboard:'<path d="M3 3h6v8H3zM11 3h6v5h-6zM11 10h6v7h-6zM3 13h6v4H3z"/>',
+ projects:'<path d="M3 5h14M3 10h9M3 15h11"/><circle cx="16" cy="10" r="1.5"/>',
+ people:'<circle cx="7" cy="7" r="3"/><path d="M1.5 17c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="14" cy="6" r="2.3"/><path d="M13.5 11.5c2.3 0 4.2 1.3 4.8 4"/>',
+ finances:'<path d="M3 16V9M8 16V5M13 16v-5M18 16V3"/>',
+ inventory:'<path d="M3 7l7-4 7 4v8l-7 4-7-4z"/><path d="M3 7l7 4 7-4M10 11v8"/>',
+ accreditation:'<path d="M10 2l2.2 4.4 4.8.7-3.5 3.4.8 4.8L10 13l-4.3 2.3.8-4.8L3 7.1l4.8-.7z"/>',
+ profile:'<circle cx="10" cy="7" r="3.5"/><path d="M3 18c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',
+};
+const NAV_BY_ROLE = {
+ director:["dashboard","projects","people","finances","inventory","accreditation"],
+ admin:["dashboard","projects","people","inventory","accreditation"],
+ collab:["dashboard","projects","profile"],
+};
+function renderNav(active){
+  const items = NAV_BY_ROLE[role];
+  document.getElementById("nav").innerHTML = items.map(k=>`<a href="#${k==="profile"?"person/u5":k}" class="${active===k?"on":""}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${t("nav_"+k)}</a>`).join("")
+   + `<div class="nav-foot">${t("navFoot")}</div>`;
+}
+function applyStatic(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));
+  document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+  const sel=document.getElementById("roleSel");
+  [...sel.options].forEach(o=>o.textContent=t("r_"+o.value));
+  sel.value=role;
+}
+
+/* ---------- views ---------- */
+const head = (title,sub,extra="") => `<div class="page-head"><div><h1>${title}</h1>${sub?`<p class="subtitle">${sub}</p>`:""}</div>${extra}</div>`;
+const roleNote = () => role==="collab" ? `<div class="role-note">${t("collabNote")}</div>` : role==="admin" ? `<div class="role-note">${t("adminNote")}</div>` : "";
+
+function viewDashboard(){
+  if(role==="collab") return viewCollabDashboard();
+  const active = PROJECTS.filter(p=>p.status==="active").length;
+  const completed = PROJECTS.filter(p=>p.status==="completed").length;
+  const pActive = PEOPLE.filter(p=>p.status==="active").length;
+  const countries = new Set(PEOPLE.map(p=>p.country.en)).size;
+  const B = PROJECTS.reduce((a,p)=>a+p.budget,0), S = PROJECTS.reduce((a,p)=>a+p.spent,0);
+  const reqs = ACCR.flatMap(g=>g[1]); const done = reqs.filter(r=>r[1]==="done").length;
+  const miles = PROJECTS.flatMap(p=>p.miles.map(m=>({d:m[0],t:m[1],p}))).filter(m=>m.d>=TODAY).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,5);
+  const budgetCard = role==="director";
+  return head(t("dash_title")+", "+(role==="admin"?"Tomás":"Elena"), t("dash_sub")) + roleNote() + `
+  <div class="grid g4">
+    <div class="card kpi"><div class="label">${t("k_projects")}</div><div class="value">${active}</div><div class="hint">${t("k_projects_h",{n:PROJECTS.length,c:completed})}</div></div>
+    <div class="card kpi"><div class="label">${t("k_people")}</div><div class="value">${pActive}</div><div class="hint">${t("k_people_h",{n:PEOPLE.length,c:countries})}</div></div>
+    <div class="card kpi"><div class="label">${t("k_budget")}</div><div class="value">${Math.round(S/B*100)}%</div><div class="hint">${t("k_budget_h",{s:money(S),b:money(B)})}</div><div class="bar blue"><i style="width:${S/B*100}%"></i></div></div>
+    <div class="card kpi"><div class="label">${t("k_accr")}</div><div class="value">${Math.round(done/reqs.length*100)}%</div><div class="hint">${t("k_accr_h",{d:done,t:reqs.length})}</div>${bar(done/reqs.length*100)}</div>
+  </div>
+  <div class="grid g-2-1 mt">
+    <div class="card"><h2>${t("c_budget")}</h2><div class="chart-box"><canvas id="cBudget"></canvas></div></div>
+    <div class="card"><h2>${t("c_status")}</h2><div class="chart-box"><canvas id="cStatus"></canvas></div></div>
+  </div>
+  <div class="card mt"><h2>${t("timeline")}</h2>${gantt(PROJECTS)}</div>
+  <div class="grid ${budgetCard?"g-2-1":""} mt">
+    ${budgetCard?`<div class="card"><h2>${t("c_flow")}</h2><div class="chart-box"><canvas id="cFlow"></canvas></div></div>`:""}
+    <div class="card"><h2>${t("upcoming")}</h2><ul class="list">${miles.map(m=>`<li>${dateChip(m.d)}<div><div style="font-weight:600">${L(m.t)}</div><a class="small muted" href="#projects/${m.p.id}">${L(m.p.name)}</a></div></li>`).join("")}</ul></div>
+  </div>`;
+}
+function afterDashboard(){
+  if(role==="collab") return;
+  const st = ["active","planned","paused","completed"];
+  charts.push(new Chart(cStatus,{type:"doughnut",data:{labels:st.map(s=>t("st_"+s)),datasets:[{data:st.map(s=>PROJECTS.filter(p=>p.status===s).length),backgroundColor:["#4C6A8F","#C9A227","#B8B0A2","#5E8B6A"],borderColor:"#FFFDF8",borderWidth:3}]},options:{maintainAspectRatio:false,cutout:"62%",plugins:{legend:{position:"bottom"}}}}));
+  const ps = [...PROJECTS].sort((a,b)=>b.budget-a.budget);
+  charts.push(new Chart(cBudget,{type:"bar",data:{labels:ps.map(p=>L(p.name)),datasets:[{label:t("budget"),data:ps.map(p=>p.budget),backgroundColor:"#F3D9B8",borderRadius:5,barPercentage:.8},{label:t("spent"),data:ps.map(p=>p.spent),backgroundColor:"#D9822B",borderRadius:5,barPercentage:.8}]},options:{indexAxis:"y",maintainAspectRatio:false,scales:{x:{grid:{color:"#EFE7D8"},ticks:{callback:v=>"$"+v/1000+"k"}},y:{grid:{display:false},ticks:{autoSkip:false,callback(v){const l=this.getLabelForValue(v);return l.length>26?l.slice(0,25)+"…":l}}}},plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+money(c.raw)}}}}}));
+  if(window.cFlow) charts.push(flowChart(cFlow));
+}
+function flowChart(el){
+  return new Chart(el,{type:"line",data:{labels:MONTHS.map(m=>fdate(m+"-15",{month:"short"})),datasets:[{label:t("income"),data:INCOME,borderColor:"#5E8B6A",backgroundColor:"rgba(94,139,106,.12)",fill:true,tension:.25,pointRadius:3},{label:t("expenses"),data:EXPENSE,borderColor:"#B5523B",backgroundColor:"rgba(181,82,59,.06)",fill:true,tension:.25,pointRadius:3}]},options:{maintainAspectRatio:false,scales:{y:{grid:{color:"#EFE7D8"},ticks:{callback:v=>"$"+v/1000+"k"}},x:{grid:{display:false}}},plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+money(c.raw)}}}}});
+}
+function dateChip(d){ return `<div class="date-chip"><b>${fdate(d,{day:"numeric"})}</b><span>${fdate(d,{month:"short"}).replace(".","")}</span></div>`; }
+function gantt(list){
+  const y0 = new Date("2027-01-01T00:00:00"), y1 = new Date("2028-01-01T00:00:00"), span=y1-y0;
+  const pos = d => Math.max(0,Math.min(100,(new Date(d+"T00:00:00")-y0)/span*100));
+  const months = Array.from({length:12},(_,i)=>`<span>${fdate(`2027-${String(i+1).padStart(2,"0")}-15`,{month:"short"}).replace(".","")}</span>`).join("");
+  const rows = list.map(p=>`<div class="row-label" onclick="location.hash='projects/${p.id}'" title="${esc(L(p.name))}">${L(p.name)}</div><div class="track"><div class="seg-bar st-${p.status}" style="left:${pos(p.start)}%;width:${pos(p.end)-pos(p.start)}%" title="${p.progress}%"><i style="width:${p.progress}%"></i></div><div class="today" style="left:${pos(TODAY)}%"></div></div>`).join("");
+  return `<div class="gantt-wrap"><div class="gantt-inner"><div class="gantt"><div></div><div class="months">${months}</div>${rows}</div>
+   <div class="legend"><span><i style="background:#4C6A8F"></i>${t("st_active")}</span><span><i style="background:#C9A227"></i>${t("st_planned")}</span><span><i style="background:#A59E91"></i>${t("st_paused")}</span><span><i style="background:#5E8B6A"></i>${t("st_completed")}</span><span><i style="background:#D9822B;width:2px"></i>${t("today")}</span></div></div></div>`;
+}
+function viewCollabDashboard(){
+  const me = P("u5"); const mine = projectsOf("u5");
+  const tasks = mine.flatMap(p=>p.tasks.filter(x=>x[1]==="u5").map(x=>({x,p})));
+  return head(t("hello",{n:"Sofía"}), "") + roleNote() + `
+  <div class="grid g2">
+    <div class="card"><h2>${t("myProjects")}</h2><ul class="list">${mine.map(p=>`<li><div style="flex:1"><a href="#projects/${p.id}" style="font-weight:600;text-decoration:none">${L(p.name)}</a><div class="small muted">${fdate(p.start)} – ${fdate(p.end)}</div><div class="mt" style="margin-top:8px">${bar(p.progress)}</div></div>${pill(p.status,t("st_"+p.status))}</li>`).join("")}</ul></div>
+    <div class="card"><h2>${t("myTasks")}</h2>${tasks.map(({x,p})=>taskRow(x,p)).join("")}</div>
+  </div>
+  <div class="card mt"><h2>${t("timeline")}</h2>${gantt(mine)}</div>`;
+}
+function taskRow(x,p){
+  const who=P(x[1]);
+  return `<div class="task ${x[3]?"done":""}"><span class="check ${x[3]?"on":""}"></span><span class="t">${L(x[0])}${p?` <span class="small muted">· ${L(p.name)}</span>`:""}</span><span class="due">${av(who,"xs")}${fdate(x[2],{day:"numeric",month:"short"})}</span></div>`;
+}
+
+function visibleProjects(){ return role==="collab" ? projectsOf("u5") : PROJECTS; }
+function viewProjects(){
+  const list = visibleProjects();
+  return head(t("proj_title"), t("proj_sub")) + roleNote() + `<div class="card"><div class="table-wrap"><table>
+   <thead><tr><th>${t("th_project")}</th><th>${t("th_lead")}</th><th>${t("th_status")}</th><th>${t("th_priority")}</th><th style="min-width:130px">${t("th_progress")}</th><th>${t("th_dates")}</th><th class="num">${t("th_budget")}</th></tr></thead>
+   <tbody>${list.map(p=>{const l=P(p.lead);return `<tr class="click" onclick="location.hash='projects/${p.id}'"><td style="font-weight:600">${L(p.name)}</td><td><div class="who">${av(l)}<span>${l.name}</span></div></td><td>${pill(p.status,t("st_"+p.status))}</td><td><span class="p-${p.priority}">${t("pr_"+p.priority)}</span></td><td><div style="display:flex;align-items:center;gap:8px"><div style="flex:1">${bar(p.progress)}</div><span class="small muted">${p.progress}%</span></div></td><td class="small muted" style="white-space:nowrap">${fdate(p.start,{month:"short",year:"2-digit"})} – ${fdate(p.end,{month:"short",year:"2-digit"})}</td><td class="num">${money(p.budget)}</td></tr>`}).join("")}</tbody></table></div></div>`;
+}
+function viewProject(id){
+  const p = PROJECTS.find(x=>x.id===id) || PROJECTS[0];
+  const l = P(p.lead);
+  const cur = p.phases.findIndex(f=>f[1]<100);
+  return `<a class="back" href="#projects">← ${t("back_projects")}</a>` + head(L(p.name), "", `<div style="display:flex;gap:8px">${pill(p.status,t("st_"+p.status))}</div>`) + `
+  <div class="facts"><div><div class="k">${t("f_lead")}</div><div class="v">${l.name}</div></div><div><div class="k">${t("f_start")}</div><div class="v">${fdate(p.start)}</div></div><div><div class="k">${t("f_end")}</div><div class="v">${fdate(p.end)}</div></div><div><div class="k">${t("f_priority")}</div><div class="v"><span class="p-${p.priority}">${t("pr_"+p.priority)}</span></div></div></div>
+  <div class="grid g-2-1 mt">
+    <div class="card">
+      <h3>${t("objective")}</h3><p style="margin:0 0 22px;font-size:16.5px">${L(p.goal)}</p>
+      <h2>${t("phases")} · ${p.progress}%</h2>${bar(p.progress)}
+      <div style="margin-top:10px">${p.phases.map((f,i)=>`<div class="phase ${f[1]===100?"done":i===cur?"current":""}"><span class="dot">${f[1]===100?"✓":i+1}</span><div><div style="font-weight:600">${L(f[0])}</div><div style="margin-top:6px;max-width:320px">${bar(f[1],"blue")}</div></div><span class="small muted">${f[1]}%</span></div>`).join("")}</div>
+    </div>
+    <div class="card">
+      <h2>${t("budgetUse")}</h2>
+      <div class="chart-box sm"><canvas id="cProj"></canvas></div>
+      <div class="dl mt" style="grid-template-columns:1fr auto"><dt>${t("budget")}</dt><dd class="num">${money(p.budget)}</dd><dt>${t("spent")}</dt><dd>${money(p.spent)}</dd><dt>${t("remaining")}</dt><dd>${money(p.budget-p.spent)}</dd></div>
+    </div>
+  </div>
+  <div class="grid g3 mt">
+    <div class="card"><h2>${t("milestones")}</h2><ul class="list">${p.miles.map(m=>`<li>${dateChip(m[0])}<div style="font-weight:600;padding-top:6px">${L(m[1])}</div></li>`).join("")}</ul></div>
+    <div class="card"><h2>${t("tasks")}</h2>${p.tasks.map(x=>taskRow(x)).join("")}</div>
+    <div class="card"><h2>${t("team")}</h2><div class="chips">${p.team.map(u=>{const q=P(u);return role==="collab"&&u!=="u5"?`<span class="chip">${av(q)}${q.name}</span>`:`<a class="chip" href="#person/${u}">${av(q)}${q.name}</a>`}).join("")}</div></div>
+  </div>`;
+}
+function afterProject(id){
+  const p = PROJECTS.find(x=>x.id===id) || PROJECTS[0];
+  charts.push(new Chart(cProj,{type:"doughnut",data:{labels:[t("spent"),t("remaining")],datasets:[{data:[p.spent,Math.max(0,p.budget-p.spent)],backgroundColor:["#D9822B","#F3D9B8"],borderColor:"#FFFDF8",borderWidth:3}]},options:{maintainAspectRatio:false,cutout:"68%",plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.label+": "+money(c.raw)}}}}}));
+}
+
+let pf = {q:"",r:"",s:""};
+function viewPeople(){
+  const roles = ["director","admin","sysadmin","faculty","volunteer"];
+  return head(t("people_title"), t("people_sub")) + roleNote() + `<div class="card">
+   <div class="filters">
+    <input id="fq" type="search" placeholder="${t("search")}" value="${esc(pf.q)}">
+    <select id="fr"><option value="">${t("allRoles")}</option>${roles.map(r=>`<option value="${r}" ${pf.r===r?"selected":""}>${t("role_"+r)}</option>`).join("")}</select>
+    <select id="fs"><option value="">${t("allStatus")}</option><option value="active" ${pf.s==="active"?"selected":""}>${t("s_active")}</option><option value="inactive" ${pf.s==="inactive"?"selected":""}>${t("s_inactive")}</option></select>
+    <span class="count" id="fcount"></span>
+   </div>
+   <div class="table-wrap"><table><thead><tr><th>${t("th_name")}</th><th>${t("th_role")}</th><th>${t("th_country")}</th><th>${t("th_status")}</th><th>${t("th_projects")}</th><th>${t("th_since")}</th><th>${t("th_payment")}</th></tr></thead><tbody id="ptbody"></tbody></table></div></div>`;
+}
+function afterPeople(){
+  const draw = () => {
+    const q = pf.q.toLowerCase();
+    const rows = PEOPLE.filter(p=>(!pf.r||p.role===pf.r)&&(!pf.s||p.status===pf.s)&&(!q||p.name.toLowerCase().includes(q)||L(p.country).toLowerCase().includes(q)));
+    ptbody.innerHTML = rows.map(p=>`<tr class="click" onclick="location.hash='person/${p.id}'"><td><div class="who">${av(p)}<span style="font-weight:600">${p.name}</span></div></td><td>${t("role_"+p.role)}</td><td>${L(p.country)}</td><td>${pill(p.status,t("s_"+p.status))}</td><td class="num" style="text-align:left">${projectsOf(p.id).length}</td><td class="small muted">${fdate(p.joined,{month:"short",year:"numeric"})}</td><td class="small">${payTxt(p)}</td></tr>`).join("");
+    fcount.textContent = t("nPeople",{n:rows.length});
+  };
+  fq.oninput = e=>{pf.q=e.target.value;draw()}; fr.onchange=e=>{pf.r=e.target.value;draw()}; fs.onchange=e=>{pf.s=e.target.value;draw()};
+  draw();
+}
+function viewPerson(id){
+  if(role==="collab") id="u5";
+  const p = P(id) || PEOPLE[0];
+  const mine = projectsOf(p.id);
+  const docs = [[{en:"Collaboration agreement",es:"Convenio de colaboración"},"2027-01-15"],[{en:"Photo and recording consent",es:"Consentimiento de imagen"},"2027-01-15"]].concat(p.travel?[[{en:"Visa invitation letter",es:"Carta de invitación para visa"},"2027-05-02"]]:[]);
+  const sensitive = canSeePay() || (role==="collab" && p.id==="u5");
+  return (role==="collab"?"":`<a class="back" href="#people">← ${t("back_people")}</a>`) + `
+  <div class="card"><div class="profile-head">${av(p,"lg")}<div><h1>${p.name}</h1><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><span style="font-weight:600;color:var(--blue-mid)">${t("role_"+p.role)}</span>${pill(p.status,t("s_"+p.status))}<span class="muted">· ${L(p.country)}</span></div></div></div></div>
+  ${roleNote()}
+  <div class="grid g2 mt">
+    <div class="card"><h2>${t("profile")}</h2><dl class="dl">
+      <dt>${t("email")}</dt><dd>${p.email}</dd><dt>${t("phone")}</dt><dd>${p.phone}</dd><dt>${t("country")}</dt><dd>${L(p.country)}</dd><dt>${t("joined")}</dt><dd>${fdate(p.joined)}</dd><dt>${t("status")}</dt><dd>${pill(p.status,t("s_"+p.status))}</dd></dl></div>
+    <div class="card"><h2>${t("compensation")}</h2><dl class="dl">
+      <dt>${t("payment")}</dt><dd>${sensitive?(p.pay?money(p.pay.a)+" "+t(p.pay.f==="m"?"perMonth":"perSession"):`<span class="muted">${t("noPay")}</span>`):locked()}</dd>
+      <dt>${t("travel")}</dt><dd>${sensitive?(p.travel?t("travelYes"):t("travelNo")):locked()}</dd></dl>
+      <p class="small muted" style="margin:16px 0 0">${t("sensitiveNote")}</p></div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h2>${t("participates")}</h2><ul class="list">${mine.map(q=>`<li><div style="flex:1"><a href="#projects/${q.id}" style="font-weight:600;text-decoration:none">${L(q.name)}</a><div style="margin-top:8px">${bar(q.progress)}</div></div>${pill(q.status,t("st_"+q.status))}</li>`).join("")||`<li class="muted">—</li>`}</ul></div>
+    <div class="card"><h2>${t("documents")}</h2><ul class="list">${docs.map(d=>`<li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#4C6A8F" stroke-width="1.5"><path d="M5 2h7l4 4v12H5z"/><path d="M12 2v4h4"/></svg><div style="flex:1">${sensitive?L(d[0]):`<span class="locked">${lockIcon}${L(d[0])}</span>`}</div><span class="small muted">${fdate(d[1])}</span></li>`).join("")}</ul></div>
+  </div>`;
+}
+
+function viewFinances(){
+  const I = INCOME.reduce((a,b)=>a+b,0), E = EXPENSE.reduce((a,b)=>a+b,0);
+  return head(t("fin_title"), t("fin_sub")) + `
+  <div class="grid g4">
+    <div class="card kpi"><div class="label">${t("k_income")}</div><div class="value">${money(I)}</div></div>
+    <div class="card kpi"><div class="label">${t("k_expense")}</div><div class="value">${money(E)}</div></div>
+    <div class="card kpi"><div class="label">${t("k_balance")}</div><div class="value" style="color:${I-E>=0?"#3F6B4B":"#8E3B27"}">${money(I-E)}</div></div>
+    <div class="card kpi"><div class="label">${t("k_recurring")}</div><div class="value">42</div><div class="hint">${t("k_recurring_h",{a:money(3770)})}</div></div>
+  </div>
+  <div class="card mt"><h2>${t("c_flow")}</h2><div class="chart-box"><canvas id="cFlow2"></canvas></div></div>
+  <div class="grid g2 mt">
+    <div class="card"><h2>${t("c_expcat")}</h2><div class="chart-box"><canvas id="cExp"></canvas></div></div>
+    <div class="card"><h2>${t("c_incsrc")}</h2><div class="chart-box"><canvas id="cInc"></canvas></div></div>
+  </div>
+  <div class="card mt"><h2>${t("recent")}</h2><div class="table-wrap"><table><thead><tr><th>${t("th_date")}</th><th>${t("th_concept")}</th><th>${t("th_category")}</th><th>${t("th_linked")}</th><th class="num">${t("th_amount")}</th></tr></thead><tbody>
+   ${MOVES.map(m=>{const pr=m[4]&&PROJECTS.find(p=>p.id===m[4]);return `<tr><td class="small muted" style="white-space:nowrap">${fdate(m[0],{day:"numeric",month:"short"})}</td><td>${L(m[1])}</td><td class="small">${L(m[2])}</td><td class="small">${pr?`<a href="#projects/${pr.id}">${L(pr.name)}</a>`:"<span class='muted'>—</span>"}</td><td class="num" style="font-weight:600;color:${m[3]>0?"#3F6B4B":"#8E3B27"}">${m[3]>0?"+":"−"}${money(Math.abs(m[3]))}</td></tr>`}).join("")}
+  </tbody></table></div></div>`;
+}
+function afterFinances(){
+  charts.push(flowChart(cFlow2));
+  const dn = (el,rows,cols)=>new Chart(el,{type:"doughnut",data:{labels:rows.map(r=>L(r[0])),datasets:[{data:rows.map(r=>r[1]),backgroundColor:cols,borderColor:"#FFFDF8",borderWidth:3}]},options:{maintainAspectRatio:false,cutout:"58%",plugins:{legend:{position:"right"},tooltip:{callbacks:{label:c=>c.label+": "+money(c.raw)}}}}});
+  charts.push(dn(cExp,EXP_CAT,["#1F3A5F","#4C6A8F","#D9822B","#C9A227","#B5523B","#B8B0A2"]));
+  charts.push(dn(cInc,INC_SRC,["#5E8B6A","#8FB59A","#D9822B","#1F3A5F","#C9A227"]));
+}
+
+let invf = {ty:"",c:""};
+function viewInventory(){
+  const total = INVENTORY.reduce((a,i)=>a+i.value,0);
+  const types=["space","equipment","hardware","furniture","material"], conds=["good","inuse","repair","retired"];
+  return head(t("inv_title"), t("inv_sub")) + roleNote() + `
+  <div class="grid g4">
+    <div class="card kpi"><div class="label">${t("k_items")}</div><div class="value">${INVENTORY.length}</div></div>
+    <div class="card kpi"><div class="label">${t("k_spaces")}</div><div class="value">${INVENTORY.filter(i=>i.type==="space").length}</div></div>
+    <div class="card kpi"><div class="label">${t("k_value")}</div><div class="value">${money(total)}</div></div>
+    <div class="card kpi"><div class="label">${t("k_repair")}</div><div class="value" style="color:#8E3B27">${INVENTORY.filter(i=>i.cond==="repair").length}</div></div>
+  </div>
+  <div class="card mt">
+   <div class="filters">
+    <select id="it"><option value="">${t("allTypes")}</option>${types.map(x=>`<option value="${x}" ${invf.ty===x?"selected":""}>${t("t_"+x)}</option>`).join("")}</select>
+    <select id="ic"><option value="">${t("allConditions")}</option>${conds.map(x=>`<option value="${x}" ${invf.c===x?"selected":""}>${t("c_"+x)}</option>`).join("")}</select>
+   </div>
+   <div class="table-wrap"><table><thead><tr><th>${t("th_item")}</th><th>${t("th_type")}</th><th>${t("th_location")}</th><th>${t("th_resp")}</th><th>${t("th_purchased")}</th><th class="num">${t("th_value")}</th><th>${t("th_condition")}</th></tr></thead><tbody id="itbody"></tbody></table></div></div>`;
+}
+function afterInventory(){
+  const draw=()=>{ itbody.innerHTML = INVENTORY.filter(i=>(!invf.ty||i.type===invf.ty)&&(!invf.c||i.cond===invf.c)).map(i=>{const r=P(i.resp);return `<tr><td style="font-weight:600">${L(i.n)}</td><td class="small">${t("t_"+i.type)}</td><td class="small">${L(i.loc)}</td><td><div class="who">${av(r)}<span class="small">${r.name}</span></div></td><td class="small muted" style="white-space:nowrap">${fdate(i.date,{month:"short",year:"numeric"})}</td><td class="num">${i.value?money(i.value):"<span class='muted'>—</span>"}</td><td>${pill(i.cond,t("c_"+i.cond))}</td></tr>`}).join(""); };
+  it.onchange=e=>{invf.ty=e.target.value;draw()}; ic.onchange=e=>{invf.c=e.target.value;draw()};
+  draw();
+}
+
+function viewAccreditation(){
+  const reqs = ACCR.flatMap(g=>g[1]); const done = reqs.filter(r=>r[1]==="done").length, prog = reqs.filter(r=>r[1]==="inprogress").length;
+  const pct = Math.round(done/reqs.length*100);
+  const C = 2*Math.PI*64;
+  const next = reqs.filter(r=>r[1]!=="done").sort((a,b)=>a[2].localeCompare(b[2])).slice(0,4);
+  return head(t("acc_title"), t("acc_sub")) + roleNote() + `
+  <div class="grid g-2-1">
+    <div class="card">${ACCR.map(g=>`<div class="req-group"><h3 style="margin-top:6px">${L(g[0])}</h3>${g[1].map(r=>`<div class="req"><div><div style="font-weight:600">${L(r[0])}</div>${r[3]?`<div class="doc">📎 ${L(r[3])}</div>`:""}</div><span class="small muted due-col" style="white-space:nowrap">${t("due")}: ${fdate(r[2],{day:"numeric",month:"short"})}</span>${pill(r[1],t("req_"+r[1]))}</div>`).join("")}</div>`).join("")}
+      <p class="disclaimer" style="margin:16px 0 0">${t("acc_note")}</p></div>
+    <div>
+      <div class="card" style="text-align:center"><h2>${t("acc_progress")}</h2>
+        <div class="ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="#EFE7D8" stroke-width="12"/><circle cx="75" cy="75" r="64" fill="none" stroke="#F3D9B8" stroke-width="12" stroke-dasharray="${C*(done+prog)/reqs.length} ${C}" stroke-linecap="round"/><circle cx="75" cy="75" r="64" fill="none" stroke="#D9822B" stroke-width="12" stroke-dasharray="${C*done/reqs.length} ${C}" stroke-linecap="round"/></svg><div class="center"><b>${pct}%</b></div></div><p class="small muted" style="margin:6px 0 12px">${t("k_accr_h",{d:done,t:reqs.length})}</p>
+        <div class="legend" style="justify-content:center"><span><i style="background:#D9822B"></i>${t("req_done")} (${done})</span><span><i style="background:#F3D9B8"></i>${t("req_inprogress")} (${prog})</span><span><i style="background:#EFE7D8"></i>${t("req_pending")} (${reqs.length-done-prog})</span></div>
+      </div>
+      <div class="card mt"><h2>${t("acc_next")}</h2><ul class="list">${next.map(r=>`<li>${dateChip(r[2])}<div><div style="font-weight:600">${L(r[0])}</div>${pill(r[1],t("req_"+r[1]))}</div></li>`).join("")}</ul></div>
+    </div>
+  </div>`;
+}
+
+/* ---------- router ---------- */
+function route(){
+  killCharts();
+  let [view,id] = (location.hash.slice(1)||"dashboard").split("/");
+  const allowed = NAV_BY_ROLE[role].concat(role==="collab"?["person"]:["person"]);
+  if(view==="profile") { view="person"; id="u5"; }
+  if(!allowed.includes(view) && view!=="person") view="dashboard";
+  const app = document.getElementById("app");
+  let navKey = view;
+  if(view==="projects" && id){
+    if(role==="collab" && !projectsOf("u5").some(p=>p.id===id)) id=projectsOf("u5")[0].id;
+    app.innerHTML = viewProject(id); afterProject(id);
+  } else if(view==="person"){
+    if(role!=="collab" && !NAV_BY_ROLE[role].includes("people")) { app.innerHTML=viewDashboard(); afterDashboard(); navKey="dashboard"; }
+    else { app.innerHTML = viewPerson(id); navKey = role==="collab"?"profile":"people"; }
+  } else {
+    const V = {dashboard:[viewDashboard,afterDashboard],projects:[viewProjects],people:[viewPeople,afterPeople],finances:[viewFinances,afterFinances],inventory:[viewInventory,afterInventory],accreditation:[viewAccreditation]}[view];
+    app.innerHTML = V[0](); V[1]&&V[1]();
+  }
+  renderNav(navKey);
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("bm-lang",lang)}catch(e){};applyStatic();route();});
+document.getElementById("roleSel").onchange=e=>{role=e.target.value;applyStatic();route();};
+window.addEventListener("hashchange",route);
+applyStatic(); route();
+</script>
+</body>
+</html>

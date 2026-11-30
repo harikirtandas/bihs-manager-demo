@@ -1,0 +1,14 @@
+/**
+ * Cloudflare Workers deploy, static assets only (no Worker code).
+ * Connect this repo from the Cloudflare dashboard (Workers & Pages → Import a
+ * repository). The Worker name must match the one the dashboard creates.
+ * No build step: Cloudflare serves ./public as is.
+ */
+{
+  "name": "bihs-manager-demo",
+  "compatibility_date": "2026-10-20",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  }
+}
